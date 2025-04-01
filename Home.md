@@ -1,4 +1,4 @@
-Welcome to the my wiki Genome Analysis project wiki!
+Welcome to the my Genome Analysis project wiki!
 
 For this project I have chosen Paper 1 (Zhang $et \text{ } al.$ 2017)
 
