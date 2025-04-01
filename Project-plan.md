@@ -7,7 +7,9 @@ Your project plan should address at least the following points:
 
 Overview of the project
 * Goals
+    * ...
 * Type of sample
+    * Bacteria 
 * Type of data
 
 Which analysis/softwares
