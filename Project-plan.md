@@ -100,7 +100,7 @@ Day | Time | Process | Status | Data type | Software | Estimated time
 # Data management plan
 
 ## Naming convention
-All files will be named with descriptive names without spaces, punctuation, accents or random letter cases. Number and dates will keep to the ISO 8601 standard.
+All files will be named with descriptive names without spaces, punctuation, accents or random letter cases. Numbers and dates will keep to the ISO 8601 standard.
 
 ## Directory layout
 The data will be structured into 3 main directories: _analyses_, _code_ and _data_
