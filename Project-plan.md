@@ -2,8 +2,6 @@
 ## Goals
 * Assemble the genome of the vancomycin‐resistant _Enterococcus faecium_ strain E745 using PacBio long-reads and both Illumina short-reads and Nanopore long-reads
 
-* Evaluate these assemblies 
-
 * Perform a differential expression analysis between rich medium (BHI) and heat-inactivated human serum
 
 * Identify plasmids in the genome assembly
