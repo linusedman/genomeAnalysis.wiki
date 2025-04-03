@@ -12,5 +12,5 @@
 
 # 3/4
 * Attended the first computer lab
-* Rewised the analyses roadmap
+* Revised the analyses roadmap
 * Completed the time frame
