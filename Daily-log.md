@@ -9,3 +9,8 @@
 **2/4**
 * Continued working with the project plan
 * Roadmapped the analyses steps with corresponding softwares
+
+**3/4**
+* Attended the first computer lab
+* Changed the analyses roadmap
+* Completed the time frame
