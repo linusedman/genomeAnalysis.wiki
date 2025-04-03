@@ -99,8 +99,12 @@ Day | Time | Process | Status | Data type | Software | Estimated time
 
 # Data management plan
 
+## Naming convention
+All files will be named with descriptive names without spaces, punctuation, accents or random letter cases. Number and dates will keep to the ISO 8601 standard.
+
+## Directory layout
 The data will be structured into 3 main directories: _analyses_, _code_ and _data_
-* _analyses_ will be structured into different subdirectories (one for each analysis) starting with a number to ensure correct ordering for each analysis step (e.g. 0_preprocessing). These subdirectories will contain the files (e.g. log files) produced by the analysis but not the data files.
+* _analyses_ will be structured into different subdirectories (one for each analysis) starting with a number to ensure correct ordering for each analysis step (e.g. 01_preprocessing). These subdirectories will contain the files (e.g. log files) produced by the analysis but not the data files.
 * _code_ will be the only directory with version control while the other 2 directories are excluded using a .gitignore file. This directory will contain all scripts and commands used during the project with the scripts being divided into subdirectories like in _alalyses_.
 * _data_ will contain the data used (with corresponding metadata) and produced by the different analyses with one subdirectory for each analysis step like in _analyses_ and _code_.  The large data files will not be stored with the directory itself but stored using symbolic links to save storage space.
 
