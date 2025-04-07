@@ -80,11 +80,11 @@ Day | Time | Process | Status | Data type | Software | Estimated time
 -- | -- | -- | -- | -- | -- | --
 28/3 | 2 h | Intro seminar | Completed | - | - | 2 h
 1/4 | 1.5 h | Github workshop | Completed | - | GitHub | 4 h
-1/4-3/4 | 10h | Project planning | Completed | - | GitHub | 10 h
-7/4 | 0.5h | Revise project plan  | Completed | - | GitHub | 1 h
-7/4 | 1.7h (4 cores) | Assembly | Completed | PacBio (FASTQ) | Canu | ~ 4.5 h (1 core)
+1/4-3/4 | 10 h | Project planning | Completed | - | GitHub | 10 h
+7/4 | 0.5 h | Revise project plan  | Completed | - | GitHub | 1 h
+7/4 | 1.7 h (4 cores) | Assembly | Completed | PacBio (FASTQ) | Canu | ~ 4.5 h (1 core)
 7/4-10/4 | 1 min | Reads quality control | Completed | Illumina (FASTQ), Nanopore (FASTQ) | FastQC | ~ 10 min / file
-7/4-10/4 |   | Reads preprocessing | In progress | Illumina (FASTQ) | Trimmomatic | ~ 50 min / file
+7/4-10/4 | 4 min | Reads preprocessing | In progress | Illumina (FASTQ) | Trimmomatic | ~ 50 min / file
 7/4-10/4 |   | Reads quality control post-trimming | Incompleted | Illumina (FASTQ) | FastQC | ~ 10 min / file
 10/4 |   | Second assembly | Incompleted | Illumina (FASTQ), Nanopore (FASTQ) | Spades | ~ 2 h (1 core)
 14/4 |   | Assembly evaluation | Incompleted | Both assemblies (FASTA) | QUAST | < 15 min (1 core) / file
