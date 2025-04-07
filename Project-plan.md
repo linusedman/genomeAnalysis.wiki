@@ -82,8 +82,8 @@ Day | Time | Process | Status | Data type | Software | Estimated time
 1/4 | 1.5 h | Github workshop | Completed | - | GitHub | 4 h
 1/4-3/4 | 10h | Project planning | Completed | - | GitHub | 10 h
 7/4 | 0.5h | Revise project plan  | Completed | - | GitHub | 1 h
-7/4 |   | Assembly | Incompleted | PacBio (FASTQ) | Canu | ~ 4.5 h (1 core)
-7/4-10/4 |   | Reads quality control | Incompleted | Illumina (FASTQ), Nanopore (FASTQ) | FastQC | ~ 10 min / file
+7/4 |   | Assembly | In progress | PacBio (FASTQ) | Canu | ~ 4.5 h (1 core)
+7/4-10/4 |   | Reads quality control | In progress | Illumina (FASTQ), Nanopore (FASTQ) | FastQC | ~ 10 min / file
 7/4-10/4 |   | Reads preprocessing | Incompleted | Illumina (FASTQ) | Trimmomatic | ~ 50 min / file
 7/4-10/4 |   | Reads quality control post-trimming | Incompleted | Illumina (FASTQ) | FastQC | ~ 10 min / file
 10/4 |   | Second assembly | Incompleted | Illumina (FASTQ), Nanopore (FASTQ) | Spades | ~ 2 h (1 core)
