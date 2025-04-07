@@ -1,4 +1,5 @@
 # Overview of the project
+## Introduction
 The paper chosen for this project is RNA-seq and Tn-seq reveal fitness determinants of vancomycin-resistant _Enterococcus faecium_ during growth in human serum (Zhang _et al._ 2017). Zhang _et al._ (2017) identified genes essential to the pathogenesis of _E. faecium_ and concluded that these genes where primarily associated with carbohydrate metabolism and nucleotide biosynthesis.
 In this project I aim to perform similar analyses, using raw data from the paper, as was performed in Zhang _et al._ (2017). 
 
