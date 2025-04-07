@@ -52,6 +52,9 @@ RNA-seq | E. faecium strain E745 grown in BHI and heat-inactivated human serum |
 ## RNA-seq reads alignment
 * BWA - map the RNA-seq reads to the assembled genome.
 
+## Post-mapping analyses
+* SAMtools - sorting and indexing the BAM-files from the RNA-alignment
+
 ## Differential expression analysis
 * HTSeq - count reads per gene using HTSeq from the aligned RNA-Seq BAM file
 
@@ -81,14 +84,14 @@ Day | Time | Process | Status | Data type | Software | Estimated time
 7/4-10/4 |   | Reads preprocessing | Incompleted | Illumina (FASTQ) | Trimmomatic | ~ 50 min / file
 7/4-10/4 |   | Reads quality control post-trimming | Incompleted | Illumina (FASTQ) | FastQC | ~ 10 min / file
 10/4 |   | Second assembly | Incompleted | Illumina (FASTQ), Nanopore (FASTQ) | Spades | ~ 2 h (1 core)
-14/4-21/4 |   | Answer higher grade questions | Incompleted | - | GitHub | 8 h
 14/4 |   | Assembly evaluation | Incompleted | Both assemblies (FASTA) | QUAST | < 15 min (1 core) / file
 22/4 |   | Structural and functional annotation | Incomplete | Both assemblies (FASTA) | Prokka | < 5 min (1 core) / file
-25/4 |   | Synteny comparison | Incompleted | Both assemblies (FASTA), E. faecium genome (FASTA) | MUMmerplot & ACT | < 5 min (1 core) / ?
+25/4 |   | Synteny comparison | Incompleted | Highest quality assembly (FASTA), E. faecium genome (FASTA) | MUMmerplot & ACT | < 5 min (1 core) / ?
 25/4 |   | Reads quality control | Incompleted | Illumina RNA-seq (FASTQ) | FastQC | ~ 10 min / file
 25/4 |   | Reads preprocessing | Incompleted | Illumina paired-end reads (FASTQ) | Trimmomatic | ~ 50 min / file
 25/4 |   | Reads quality control post-trimming | Incompleted | Illumina paired-end reads (FASTQ) | FastQC | ~ 10 min / file
 28/4 |   | Alignment | Incompleted | Illumina paired-end reads (FASTQ), Final assembly (FASTA) | BWA | ~ 30 min (1 core)
+28/4 |   | Post-mapping analyses | Incompleted | Alignment (BAM) | SAMtools | ?
 2/5 |   | Differential expression - read counting | Incompleted | Illumina paired-end reads (FASTQ), Alignment (BAM) | Htseq | ~ 2-7 h (1 core)
 9/5 |   | Differential expression - gene identification | Incompleted | Read counts(CSV) | DESeq2 | ?
 14/5 |   | Plasmid Identification - database comparison | Incompleted | Final assembly (FASTA) | BLASTn | ?
