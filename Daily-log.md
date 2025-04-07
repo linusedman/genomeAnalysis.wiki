@@ -17,4 +17,6 @@
 
 # 7/4
 * Revised the project plan according to feedback
-* 
+* PacBio assembly completed using Canu
+* Illumina data has been preprocessed using Trimmomatic
+* Nanopore data has been quality controlled
