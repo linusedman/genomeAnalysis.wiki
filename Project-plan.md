@@ -14,10 +14,10 @@ In this project I aim to perform similar analyses, using raw data from the paper
 <meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-b8c84acb-7fff-5b86-751c-0b6c76ea6605"><div dir="ltr" style="margin-left:0pt;" align="left">
 Data type | Sample | Tool
 -- | -- | --
-DNA-seq | E. faecium strain E745 (genome sequencing) | PacBio
-DNA-seq | E. faecium strain E745 (genome sequencing) | Illumina
-DNA-seq | E. faecium strain E745 (genome sequencing) | Nanopore
-RNA-seq | E. faecium strain E745 grown in BHI and heat-inactivated human serum | Illumina
+DNA-seq | _E. faecium_ strain E745 (genome sequencing) | PacBio
+DNA-seq | _E. faecium_ strain E745 (genome sequencing) | Illumina
+DNA-seq | _E. faecium_ strain E745 (genome sequencing) | Nanopore
+RNA-seq | _E. faecium_ strain E745 grown in BHI and heat-inactivated human serum | Illumina
 
 </div></b>
 
