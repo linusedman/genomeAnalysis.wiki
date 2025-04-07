@@ -92,7 +92,7 @@ Day | Time | Process | Status | Data type | Software | Estimated time
 25/4 |   | Reads quality control post-trimming | Incompleted | Illumina paired-end reads (FASTQ) | FastQC | ~ 10 min / file
 28/4 |   | Alignment | Incompleted | Illumina paired-end reads (FASTQ), Final assembly (FASTA) | BWA | ~ 30 min (1 core)
 28/4 |   | Post-mapping analyses | Incompleted | Alignment (BAM) | SAMtools | ?
-2/5 |   | Differential expression - read counting | Incompleted | Illumina paired-end reads (FASTQ), Alignment (BAM) | Htseq | ~ 2-7 h (1 core)
+2/5 |   | Differential expression - read counting | Incompleted | Illumina paired-end reads (FASTQ), Post-mapped alignment (BAM) | Htseq | ~ 2-7 h (1 core)
 9/5 |   | Differential expression - gene identification | Incompleted | Read counts(CSV) | DESeq2 | ?
 14/5 |   | Plasmid Identification - database comparison | Incompleted | Final assembly (FASTA) | BLASTn | ?
 15/5 |   | Plasmid Identification - visualization | Incompleted | Final assembly (FASTA) | IGV & MUMmerplot | ?
