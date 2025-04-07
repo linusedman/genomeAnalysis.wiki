@@ -1,8 +1,9 @@
 # Overview of the project
-The paper chosen for this project is RNA-seq and Tn-seq reveal fitness determinants of vancomycin-resistant _Enterococcus faecium_ during growth in human serum (Zhang _et al._ 2017). In this project I aim to perform similar analyses, using raw data from the paper, as was performed in Zhang _et al._ (2017). ...
+The paper chosen for this project is RNA-seq and Tn-seq reveal fitness determinants of vancomycin-resistant _Enterococcus faecium_ during growth in human serum (Zhang _et al._ 2017). Zhang _et al._ (2017) identified genes essential to the pathogenesis of _E. faecium_ and concluded that these genes where primarily associated with carbohydrate metabolism and nucleotide biosynthesis.
+In this project I aim to perform similar analyses, using raw data from the paper, as was performed in Zhang _et al._ (2017). 
 
 ## Goals
-* Assemble the genome of the vancomycin‐resistant _Enterococcus faecium_ strain E745 using PacBio long-reads and both Illumina short-reads and Nanopore long-reads
+* Assemble the genome of the vancomycin‐resistant _E. faecium_ strain E745 using PacBio long-reads and both Illumina short-reads and Nanopore long-reads
 
 * Perform a differential expression analysis between rich medium (BHI) and heat-inactivated human serum
 
@@ -78,7 +79,8 @@ Day | Time | Process | Status | Data type | Software | Estimated time
 -- | -- | -- | -- | -- | -- | --
 28/3 | 2 h | Intro seminar | Completed | - | - | 2 h
 1/4 | 1.5 h | Github workshop | Completed | - | GitHub | 4 h
-1/4-3/4 |   | Project planning | In progress | - | GitHub | 10 h
+1/4-3/4 | 10h | Project planning | Completed | - | GitHub | 10 h
+7/4 |   | Revise project plan  | In progress | - | GitHub | 1 h
 7/4 |   | Assembly | Incompleted | PacBio (FASTQ) | Canu | ~ 4.5 h (1 core)
 7/4-10/4 |   | Reads quality control | Incompleted | Illumina (FASTQ), Nanopore (FASTQ) | FastQC | ~ 10 min / file
 7/4-10/4 |   | Reads preprocessing | Incompleted | Illumina (FASTQ) | Trimmomatic | ~ 50 min / file
