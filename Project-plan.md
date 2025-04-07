@@ -1,4 +1,6 @@
 # Overview of the project
+The paper chosen for this project is RNA-seq and Tn-seq reveal fitness determinants of vancomycin-resistant _Enterococcus faecium_ during growth in human serum ()
+
 ## Goals
 * Assemble the genome of the vancomycin‐resistant _Enterococcus faecium_ strain E745 using PacBio long-reads and both Illumina short-reads and Nanopore long-reads
 
