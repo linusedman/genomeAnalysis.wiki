@@ -86,7 +86,7 @@ Day | Time | Process | Status | Data type | Software | Estimated time
 7/4 | 1 min | Reads quality control | Completed | Illumina (FASTQ) | FastQC | ~ 10 min / file
 7/4 | 4 min (4 cores) | Reads preprocessing | Completed | Illumina (FASTQ) | Trimmomatic | ~ 50 min / file
 7/4 | 1 min | Reads quality control post-trimming | Completed | Illumina (FASTQ) | FastQC | ~ 10 min / file
-10/4 |   | Second assembly | Incompleted | Illumina (FASTQ), Nanopore (FASTA) | Spades | ~ 2 h (1 core)
+10/4 |   | Second assembly | In progress | Illumina (FASTQ), Nanopore (FASTA) | Spades | ~ 2 h (1 core)
 14/4 |   | Assembly evaluation | Incompleted | Both assemblies (FASTA) | QUAST | < 15 min (1 core) / file
 22/4 |   | Structural and functional annotation | Incomplete | Highest quality assembly (FASTA) | Prokka | < 5 min (1 core) / file
 25/4 |   | Synteny comparison | Incompleted | Highest quality assembly (FASTA), _E. faecium_ genome (FASTA) | MUMmerplot & ACT | < 5 min (1 core) / ?
