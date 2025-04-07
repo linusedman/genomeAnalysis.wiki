@@ -14,3 +14,7 @@
 * Attended the first computer lab
 * Revised the analyses roadmap
 * Completed the time frame
+
+# 7/4
+* Revised the project plan according to feedback
+* 
