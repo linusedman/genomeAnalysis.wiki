@@ -19,3 +19,8 @@
 * Revised the project plan according to feedback
 * PacBio assembly completed using Canu
 * Illumina data has been preprocessed using Trimmomatic
+
+
+# 9/4
+* Debugged the script for short- and long-read assembly using spades
+*
