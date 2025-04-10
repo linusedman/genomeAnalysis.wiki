@@ -6,7 +6,7 @@ The Illumina short-read data files were quality controlled using FastQC. From th
 Neither the PacBio reads nor the Nanopore reads had to be preprocessed for the analyses. 
 
 # Genome assembly
-## Long-read Assembly
+## Long-read assembly
 Using Canu the PacBio reads were assembled into ...
 First time I used genome size 3.5m second time 3.1
 
