@@ -32,7 +32,7 @@ RNA-seq | _E. faecium_ strain E745 grown in BHI and heat-inactivated human serum
 * PacBio - no preprocessing
 * Nanopore - no preprocessing
 ## Genome assembly
-### Long-read Assembly
+### Long-read assembly
    * Canu - generate assembly using PacBio long-reads
 
 ### Short- and long-read assembly
