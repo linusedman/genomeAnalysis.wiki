@@ -23,4 +23,10 @@
 
 # 9/4
 * Debugged the script for short- and long-read assembly using spades
+* Assembled trimmed Illumina short- and Nanopore long reads using Spades
+
+# 10/4
+* Assembled Illumina short-reads without trimming and Nanopore long-reads
+* Ran Quast on all three assemblies 
+* Concluded that the PacBio assembly was the best
 *
