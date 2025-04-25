@@ -34,4 +34,9 @@
 
 # 25/4
 * Ran Quast on the new PacBio assembly
-* Evaluated the new PacBio assembly
+* Evaluated the new PacBio assembly - chose to proceed with the new one
+* Ran Prokka on the new assembly
+* Collected reference genome
+* Mapped assembly to reference genome using nucmer
+* Created plot using MUMmerplot
+* Ran FastQC on RNA pair-end trimmed RNA sequences
