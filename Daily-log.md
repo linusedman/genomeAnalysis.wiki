@@ -29,4 +29,9 @@
 * Assembled Illumina short-reads without trimming and Nanopore long-reads
 * Ran Quast on all three assemblies 
 * Concluded that the PacBio assembly was the best
-*
+* Ran Prokka on the PacBio assembly
+* Made a new PacBio assembly and adjusted the expected genome size to 3.1m
+
+# 25/4
+* Ran Quast on the new PacBio assembly
+* Evaluated the new PacBio assembly
