@@ -45,7 +45,8 @@ RNA-seq | _E. faecium_ strain E745 grown in BHI and heat-inactivated human serum
 
 ## Synteny comparison
 * MUMmerplot - generate dot plots
-* ACT - visual pairwise comparisons  to examine synteny and detect rearrangements
+* ACT - visual pairwise comparisons to examine synteny and detect rearrangements
+
 
 ## RNA-seq data preprocessing
 * FastQC - assess quality metrics (per-base quality, GC content, adapters)
