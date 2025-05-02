@@ -43,6 +43,7 @@
 
 # 2/5
 * Ran blast to create a comparison file compatible with ACT (.tab)
+* Collected metadata on RNA-seq data
 * Evaluated RNA-seq QC reports and chose to proceed with them
 * Started BWA alignment against the assembly for both BH and serum samples along with file indexing and conversion to BAM-files using samtools
 * Completed scripts for read counting with htseq
