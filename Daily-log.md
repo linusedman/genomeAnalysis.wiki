@@ -41,6 +41,6 @@
 * Created plot using MUMmerplot
 * Ran FastQC on RNA pair-end trimmed RNA sequences
 
-2/5
+# 2/5
 * Ran blast to create a comparison file compatible with ACT
 *
