@@ -42,7 +42,7 @@
 * Ran FastQC on RNA pair-end trimmed RNA sequences
 
 # 2/5
-* Ran blast to create a comparison file compatible with ACT
+* Ran blast to create a comparison file compatible with ACT (.tab)
 * Evaluated RNA-seq QC reports and chose to proceed with them
 * Started BWA alignment against the assembly for both BH and serum samples
 * Completed scripts for read counting with htseq
