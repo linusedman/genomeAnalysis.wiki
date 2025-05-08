@@ -91,12 +91,12 @@ Day | Time | Process | Status | Data type | Software | Estimated time
 14/4 | 5 min / file (8 cores) | Assembly evaluation | Completed | Both assemblies (FASTA) | QUAST | < 15 min (1 core) / file
 22/4 | 3.5 min | Structural and functional annotation | Completed | Highest quality assembly (FASTA) | Prokka | < 5 min (1 core) / file
 25/4 |  10 s | Synteny comparison | Completed | Highest quality assembly (FASTA), _E. faecium_ genome (FASTA) | MUMmerplot & ACT | < 5 min (1 core) / ?
-25/4 |   | Reads quality control | In progress | Illumina RNA-seq (FASTQ) | FastQC | ~ 10 min / file
-25/4 |   | Reads preprocessing | Incompleted | Illumina paired-end reads (FASTQ) | Trimmomatic | ~ 50 min / file
-25/4 |   | Reads quality control post-trimming | Incompleted | Illumina paired-end reads (FASTQ) | FastQC | ~ 10 min / file
-28/4 |   | Alignment | Incompleted | Illumina paired-end reads (FASTQ), Final assembly (FASTA) | BWA | ~ 30 min (1 core)
-28/4 |   | Post-mapping analyses | Incompleted | Alignment (BAM) | SAMtools | ?
-2/5 |   | Differential expression - read counting | Incompleted | Illumina paired-end reads (FASTQ), Post-mapped alignment (BAM) | Htseq | ~ 2-7 h (1 core)
+25/4 | 10 min | Reads quality control | Completed | Illumina RNA-seq (FASTQ) | FastQC | ~ 10 min / file
+25/4 | - | Reads preprocessing | - | Illumina paired-end reads (FASTQ) | Trimmomatic | ~ 50 min / file
+25/4 | - | Reads quality control post-trimming | - | Illumina paired-end reads (FASTQ) | FastQC | ~ 10 min / file
+28/4 | 30 min | Alignment | Completed | Illumina paired-end reads (FASTQ), Final assembly (FASTA) | BWA | ~ 30 min (1 core)
+28/4 |  1 min | Post-mapping analyses | Completed | Alignment (BAM) | SAMtools | ?
+2/5 |   | Differential expression - read counting | In progress | Illumina paired-end reads (FASTQ), Post-mapped alignment (BAM) | Htseq | ~ 2-7 h (1 core)
 9/5 |   | Differential expression - gene identification | Incompleted | Read counts(CSV) | DESeq2 | ?
 14/5 |   | Plasmid Identification - database comparison | Incompleted | Final assembly (FASTA) | BLASTn | ?
 15/5 |   | Plasmid Identification - visualization | Incompleted | Final assembly (FASTA) | IGV & MUMmerplot | ?
