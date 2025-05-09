@@ -3,19 +3,25 @@ Paper 1, 2, 4:
 DO NOT ANSWER: Q29 in section “to get a 4” and sections “Binning”, “Binning
 evaluation” and “Phylogenetic placement”
 To get a 4:
+
 **Reads quality control**
 1. What is the structure of a FASTQ file? How is the quality of the data stored in
 the FASTQ files and how are paired reads identified?
 Answer: 
+
 2. What is read preprocessing?
 Answer: 
+
 3. What parameters are of interest when looking into read quality?
 Answer: 
 
 **Genome and Metagenome Assembly**
+
 4. What does it mean to assemble genomic reads and what should the output
 be?
+
 Answer: 
+
 5. What information can you get from the plots and reports given by the
 assembler (if you get any)?
 Answer: 
