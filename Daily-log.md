@@ -38,7 +38,6 @@
 * Ran Prokka on the new assembly
 * Collected reference genome
 * Mapped assembly to reference genome using nucmer
-* Created plot using MUMmerplot
 * Ran FastQC on RNA pair-end trimmed RNA sequences
 
 # 2/5
@@ -47,3 +46,9 @@
 * Evaluated RNA-seq QC reports and chose to proceed with them
 * Started BWA alignment against the assembly for both BH and serum samples along with file indexing and conversion to BAM-files using samtools
 * Completed scripts for read counting with htseq
+
+# 9/5
+* Ran HTSeq for both BH and serum
+* Created PCA- and volcano plots for the differential expression analysis
+* Wrote script for BUSCO and started the run
+* Copied project questions and started answering them
