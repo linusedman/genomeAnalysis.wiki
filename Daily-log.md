@@ -50,5 +50,5 @@
 # 9/5
 * Ran HTSeq for both BH and serum
 * Created PCA- and volcano plots for the differential expression analysis
-* Wrote script for BUSCO and started the run
+* BUSCO and got some good results :)
 * Copied project questions and started answering them
