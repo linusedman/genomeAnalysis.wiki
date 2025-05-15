@@ -50,5 +50,13 @@
 # 9/5
 * Ran HTSeq for both BH and serum
 * Created PCA- and volcano plots for the differential expression analysis
-* BUSCO and got some good results :)
+* Ran BUSCO and got good results for PacBio assembly
 * Copied project questions and started answering them
+
+# 14/5
+* Running BUSCO for Illumina/Nanopore assembly
+* Finalizing differential expression analysis
+
+# 15/5
+* Differential expression analysis complete
+* 
