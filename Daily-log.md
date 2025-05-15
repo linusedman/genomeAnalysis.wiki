@@ -59,4 +59,4 @@
 
 # 15/5
 * Differential expression analysis complete
-* 
+* Revised scripts to correct paths
