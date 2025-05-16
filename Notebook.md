@@ -28,8 +28,8 @@ Table 1: BUSCO results for PacBio assembly.
 | Category                         | Count | Percentage |
 |----------------------------------|-------|------------|
 | Complete BUSCOs (C)              | 398   | 99.0%      |
-| - Complete & Single-Copy (S)     | 394   | 98.0%      |
-| - Complete & Duplicated (D)      | 4     | 1.0%       |
+| * Complete & Single-Copy (S)     | 394   | 98.0%      |
+| * Complete & Duplicated (D)      | 4     | 1.0%       |
 | Fragmented BUSCOs (F)            | 3     | 0.7%       |
 | Missing BUSCOs (M)               | 1     | 0.3%       |
 | Total BUSCO Groups Searched      | 402   | 100%       |
@@ -39,8 +39,8 @@ Table 2: BUSCO results for Illunima and Nanopore assembly
 | Category                         | Count | Percentage |
 |----------------------------------|-------|------------|
 | Complete BUSCOs (C)              | 400   | 99.5%      |
-| - Complete & Single-Copy (S)     | 396   | 98.5%      |
-| - Complete & Duplicated (D)      | 4     | 1.0%       |
+| * Complete & Single-Copy (S)     | 396   | 98.5%      |
+| * Complete & Duplicated (D)      | 4     | 1.0%       |
 | Fragmented BUSCOs (F)            | 1     | 0.2%       |
 | Missing BUSCOs (M)               | 1     | 0.3%       |
 | Total BUSCO Groups Searched      | 402   | 100%       |
