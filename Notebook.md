@@ -16,41 +16,64 @@ Using SPAdes the Illumina short-reads and Nanopore long-reads were assembled, si
 
 ## QUAST
 ### PacBio assembly
-The PacBio assembly produced 9 contigs, the total length was 3,147,217 nt and the size of the largest contig was 2,775,133 nt. Compared to the paper where they identified one chromosome and 6 plasmids (7 contigs), the size of the chromosome was 2,765,010 nt and the genome size including all 6 plasmids was determined to be 3,168,410 nt. There are some differences as can be expected since this assembly only used PacBio reads with Canu while the paper used PacBio reads with Celera assembler and then corrected with BWA by aligning Illumina reads. In order to close remaining gaps the paper used both gap spanning PCR and also assembled Illumina and Nanopore reads using SPAdes. Considering this vastly more complex method I consider the results produced by Canu to be resonable, since the chromosome has is contained within a single contig (although to perfectly assembled) and the total size of the assembly is similar to the genome size.
+The PacBio assembly produced 9 contigs, the total length was 3,147,217 bp and the size of the largest contig was 2,775,133 nt. Compared to the paper where they identified one chromosome and 6 plasmids (7 contigs), the size of the chromosome was 2,765,010 bp and the genome size including all 6 plasmids was determined to be 3,168,410 nt. There are some differences as can be expected since this assembly only used PacBio reads with Canu while the paper used PacBio reads with Celera assembler and then corrected with BWA by aligning Illumina reads. In order to close remaining gaps the paper used both gap spanning PCR and also assembled Illumina and Nanopore reads using SPAdes. Considering this vastly more complex method I consider the results produced by Canu to be resonable, since the chromosome has is contained within a single contig (although to perfectly assembled) and the total size of the assembly is similar to the genome size.
 
 ### Short- and long-read assembly
-The Illunima and Nanopore assembly produced 45 contigs in total (15>=1000 nt), the total length was 3,134,737 nt and the size of the largest contig was 840,748 nt. That this assembly would produce a far less similar result to the final assembly from the paper and the PacBio assembly was expected since the paper only used this type of assembly for gap closing of two contigs.
+The Illunima and Nanopore assembly produced 45 contigs in total (15>=1000 nt), the total length was 3,134,737 bp and the size of the largest contig was 840,748 nt. That this assembly would produce a far less similar result to the final assembly from the paper and the PacBio assembly was expected since the paper only used this type of assembly for gap closing of two contigs.
 
 ## BUSCO
 I used BUSCO to evaluate the completeness of the two assemblies. The assemblies were compared to the lineage set ##lactobacillales_odb10## in order to get a meaningful completeness score since ##Enterococcus faecium## belongs to the order ##Lactobacillales##. The results can be found in the Tables 1 and 2 below.
 
-Table 1: BUSCO results for PacBio assembly.
+Table 1: BUSCO results for the PacBio assembly.
 | Category                         | Count | Percentage |
 |----------------------------------|-------|------------|
 | Complete BUSCOs (C)              | 398   | 99.0%      |
-| * Complete & Single-Copy (S)     | 394   | 98.0%      |
-| * Complete & Duplicated (D)      | 4     | 1.0%       |
+| - Complete & Single-Copy (S)     | 394   | 98.0%      |
+| - Complete & Duplicated (D)      | 4     | 1.0%       |
 | Fragmented BUSCOs (F)            | 3     | 0.7%       |
 | Missing BUSCOs (M)               | 1     | 0.3%       |
 | Total BUSCO Groups Searched      | 402   | 100%       |
 
 
-Table 2: BUSCO results for Illunima and Nanopore assembly
+Table 2: BUSCO results for the Illunima and Nanopore assembly
 | Category                         | Count | Percentage |
 |----------------------------------|-------|------------|
 | Complete BUSCOs (C)              | 400   | 99.5%      |
-| * Complete & Single-Copy (S)     | 396   | 98.5%      |
-| * Complete & Duplicated (D)      | 4     | 1.0%       |
+| - Complete & Single-Copy (S)     | 396   | 98.5%      |
+| - Complete & Duplicated (D)      | 4     | 1.0%       |
 | Fragmented BUSCOs (F)            | 1     | 0.2%       |
 | Missing BUSCOs (M)               | 1     | 0.3%       |
 | Total BUSCO Groups Searched      | 402   | 100%       |
 
+From the BUSCO results shown in Tables 1 and 2 there appears only one difference between the two assemblies, namely that there are two BUSCO genes that are fragmented in the PacBio assembly that are complete and single-copy in the Illunima and Nanopore assembly. This small difference could indicate that the Illumina and Nanopore assembly is more complete and cleaner, although this BUSCO run only considers 402 genes which might not be representative of all genes in the ##Enterococcus faecium## E745 genome. Otherwise, the results for both assemblies look promising with there only being one missing gene for both assemblies. The missing gene was ##YggT## is not present in the ##Enterococcus faecium## E745 genome, the reference genome used for this study was [GCA_001750885.1](https://www.ebi.ac.uk/ena/browser/view/GCA_001750885.1) which is the one produced in the paper.
+
+## Conclusion
+Since the BUSCO results were similar for both assemblies I chose to proceed with the PacBio assembly since it produced fewer and larger contigs with one covering the entire chromosome.
 
 # Structural and functional annotation
-For annotation of the PacBio assembly Prokka was used
+For annotation of the PacBio assembly Prokka was used, results from the output txt file is shown in Table 3 below.
+
+Table 3: Prokka txt output stats.
+| Feature         | Count         |
+|-----------------|---------------|
+| CDS             | 3,119         |
+| rRNA            | 20            |
+| tRNA            | 85            |
+| tmRNA           | 1             |
+
+Table 4: Stats from reference genome.
+| Feature         | Count         |
+|-----------------|---------------|
+| CDS             | 3,093         |
+| rRNA            | 18            |
+| tRNA            | 70            |
+| tmRNA           | 1             |
+
+
 
 # Synteny comparison
-In order to compare synteny between my assembly and the reference genome I first had to find a reference, my choice for this was [GCA_001750885.1](https://www.ebi.ac.uk/ena/browser/view/GCA_001750885.1). Then I 
+The synteny comparison was performed Artemis Comparison Tool (ACT) but in order to use this software I first had to produce a comparison file in a compatible format
+The files used for the comparison were ##comparison.tab## (comparison file), ##GCA_001750885.1.embl## (reference genome) and ##pacbio.gff## (annotated assembly from Prokka)
 
 # RNA-seq data preprocessing
 
