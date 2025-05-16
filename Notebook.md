@@ -35,6 +35,17 @@ Table 1: BUSCO results for PacBio assembly.
 | Total BUSCO Groups Searched      | 402   | 100%       |
 
 
+Table 2: BUSCO results for Illunima and Nanopore assembly
+| Category                         | Count | Percentage |
+|----------------------------------|-------|------------|
+| Complete BUSCOs (C)              | 400   | 99.5%      |
+| - Complete & Single-Copy (S)     | 396   | 98.5%      |
+| - Complete & Duplicated (D)      | 4     | 1.0%       |
+| Fragmented BUSCOs (F)            | 1     | 0.2%       |
+| Missing BUSCOs (M)               | 1     | 0.3%       |
+| Total BUSCO Groups Searched      | 402   | 100%       |
+
+
 # Structural and functional annotation
 For annotation of the PacBio assembly Prokka was used
 
