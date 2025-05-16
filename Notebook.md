@@ -1,27 +1,45 @@
 # DNA-seq data preprocessing
 ## Short-reads
-The Illumina short-read data files were quality controlled using FastQC. From the reports it was clear that the files had already been preprocessed since there was no sign of any adapters and the quality seemed good. I choose to preprocess the reads and use the trimmed reads for the assembly. After trimming with Trimmomatic the quality was improved but the difference did not seem that substantial. 
+The Illumina short-read data files were quality controlled using FastQC. From the reports it was clear that the files had already been preprocessed since there was no sign of any adapters and the quality seemed good. The reads were then preprocessed using Trimmomatic (without adaptor clipping), the difference in quality was not substantial but was improved, although the read lengths were reduced for some reads and there were fewer reads over all.
 
 ## Long-reads
-Neither the PacBio reads nor the Nanopore reads had to be preprocessed for the analyses. 
+Neither the PacBio reads nor the Nanopore reads had to be preprocessed before assembly. 
 
 # Genome assembly
 ## Long-read assembly
-Using Canu the PacBio reads were assembled into ...
-First time I used genome size 3.5m second time 3.1
+Using Canu the PacBio reads were assembled, after reviewing the paper I chose an expected genome size of 3.1m.
 
 ## Short- and long-read assembly
-Using Spades the Illumina short-reads and Nanopore long-reads were assembled into ...
-First time I used the trimmed Illumina data and the second time the original data 
+Using SPAdes the Illumina short-reads and Nanopore long-reads were assembled, similarly to the PacBio assembly I also did this step twice. This first time I used the the trimmed Illumina data, thinking that the increased quality would allow for a better assembly. However, I was not satisfied with the result from the this assembly so I did it once more with the original data. I thought the original data might help since it contained more reads and longer reads.
 
 # Assembly evaluation
-QUAST was used to evaluate all assemblies ...
+
+## QUAST
+### PacBio assembly
+The PacBio assembly produced 9 contigs, the total length was 3,147,217 nt and the size of the largest contig was 2,775,133 nt. Compared to the paper where they identified one chromosome and 6 plasmids (7 contigs), the size of the chromosome was 2,765,010 nt and the genome size including all 6 plasmids was determined to be 3,168,410 nt. There are some differences as can be expected since this assembly only used PacBio reads with Canu while the paper used PacBio reads with Celera assembler and then corrected with BWA by aligning Illumina reads. In order to close remaining gaps the paper used both gap spanning PCR and also assembled Illumina and Nanopore reads using SPAdes. Considering this vastly more complex method I consider the results produced by Canu to be resonable, since the chromosome has is contained within a single contig (although to perfectly assembled) and the total size of the assembly is similar to the genome size.
+
+### Short- and long-read assembly
+The Illunima and Nanopore assembly produced 45 contigs in total (15>=1000 nt), the total length was 3,134,737 nt and the size of the largest contig was 840,748 nt. That this assembly would produce a far less similar result to the final assembly from the paper and the PacBio assembly was expected since the paper only used this type of assembly for gap closing of two contigs.
+
+## BUSCO
+I used BUSCO to evaluate the completeness of the two assemblies. The assemblies were compared to the lineage set ##lactobacillales_odb10## in order to get a meaningful completeness score since ##Enterococcus faecium## belongs to the order ##Lactobacillales##. The results can be found in the Tables 1 and 2 below.
+
+Table 1: BUSCO results for PacBio assembly.
+| Category                         | Count | Percentage |
+|----------------------------------|-------|------------|
+| **Complete BUSCOs (C)**          | 398   | 99.0%      |
+| ├─ Complete & Single-Copy (S)    | 394   | 98.0%      |
+| └─ Complete & Duplicated (D)     | 4     | 1.0%       |
+| **Fragmented BUSCOs (F)**        | 3     | 0.7%       |
+| **Missing BUSCOs (M)**           | 1     | 0.3%       |
+| **Total BUSCO Groups Searched**  | 402   | 100%       |
+
 
 # Structural and functional annotation
 For annotation of the PacBio assembly Prokka was used
 
 # Synteny comparison
-
+In order to compare synteny between my assembly and the reference genome I first had to find a reference, my choice for this was [GCA_001750885.1](https://www.ebi.ac.uk/ena/browser/view/GCA_001750885.1). Then I 
 
 # RNA-seq data preprocessing
 
@@ -34,5 +52,3 @@ For annotation of the PacBio assembly Prokka was used
 
 # Differential expression analysis
 
-
-# Plasmid identification
