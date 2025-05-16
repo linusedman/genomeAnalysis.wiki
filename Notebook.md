@@ -27,12 +27,12 @@ I used BUSCO to evaluate the completeness of the two assemblies. The assemblies 
 Table 1: BUSCO results for PacBio assembly.
 | Category                         | Count | Percentage |
 |----------------------------------|-------|------------|
-| **Complete BUSCOs (C)**          | 398   | 99.0%      |
-| ├─ Complete & Single-Copy (S)    | 394   | 98.0%      |
-| └─ Complete & Duplicated (D)     | 4     | 1.0%       |
-| **Fragmented BUSCOs (F)**        | 3     | 0.7%       |
-| **Missing BUSCOs (M)**           | 1     | 0.3%       |
-| **Total BUSCO Groups Searched**  | 402   | 100%       |
+| Complete BUSCOs (C)              | 398   | 99.0%      |
+| - Complete & Single-Copy (S)     | 394   | 98.0%      |
+| - Complete & Duplicated (D)      | 4     | 1.0%       |
+| Fragmented BUSCOs (F)            | 3     | 0.7%       |
+| Missing BUSCOs (M)               | 1     | 0.3%       |
+| Total BUSCO Groups Searched      | 402   | 100%       |
 
 
 # Structural and functional annotation
