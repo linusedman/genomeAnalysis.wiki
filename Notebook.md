@@ -1,6 +1,6 @@
 # DNA-seq data preprocessing
 ## Short-reads
-The Illumina short-read data files were quality controlled using __FastQC__. From the reports it was clear that the files had already been preprocessed since there was no sign of any adapters and the quality seemed good. The reads were then preprocessed using Trimmomatic (without adaptor clipping), the difference in quality was not substantial but was improved, although the read lengths were reduced for some reads and there were fewer reads over all.
+The Illumina short-read data files were quality controlled using _FastQC_. From the reports it was clear that the files had already been preprocessed since there was no sign of any adapters and the quality seemed good. The reads were then preprocessed using Trimmomatic (without adaptor clipping), the difference in quality was not substantial but was improved, although the read lengths were reduced for some reads and there were fewer reads over all.
 
 ## Long-reads
 Neither the PacBio reads nor the Nanopore reads had to be preprocessed before assembly. 
