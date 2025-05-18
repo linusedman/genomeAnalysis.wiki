@@ -16,13 +16,13 @@ Using SPAdes the Illumina short-reads and Nanopore long-reads were assembled, si
 
 ## QUAST
 ### PacBio assembly
-The PacBio assembly produced 9 contigs, the total length was 3,147,217 bp and the size of the largest contig was 2,775,133 nt. Compared to the paper where they identified one chromosome and 6 plasmids (7 contigs), the size of the chromosome was 2,765,010 bp and the genome size including all 6 plasmids was determined to be 3,168,410 nt. There are some differences as can be expected since this assembly only used PacBio reads with Canu while the paper used PacBio reads with Celera assembler and then corrected with BWA by aligning Illumina reads. In order to close remaining gaps the paper used both gap spanning PCR and also assembled Illumina and Nanopore reads using SPAdes. Considering this vastly more complex method I consider the results produced by Canu to be resonable, since the chromosome has is contained within a single contig (although to perfectly assembled) and the total size of the assembly is similar to the genome size.
+The PacBio assembly produced 9 contigs, the total length was 3,147,217 bp and the size of the largest contig was 2,775,133 bp. Compared to the paper where they identified one chromosome and 6 plasmids (7 contigs), the size of the chromosome was 2,765,010 bp and the genome size including all 6 plasmids was determined to be 3,168,410 bp. There are some differences as can be expected since this assembly only used PacBio reads with Canu while the paper used PacBio reads with Celera assembler and then corrected with BWA by aligning Illumina reads. In order to close remaining gaps the paper used both gap spanning PCR and also assembled Illumina and Nanopore reads using SPAdes. Considering this vastly more complex method I consider the results produced by Canu to be resonable, since the chromosome has is contained within a single contig (although to perfectly assembled) and the total size of the assembly is similar to the genome size.
 
 ### Short- and long-read assembly
-The Illunima and Nanopore assembly produced 45 contigs in total (15>=1000 nt), the total length was 3,134,737 bp and the size of the largest contig was 840,748 nt. That this assembly would produce a far less similar result to the final assembly from the paper and the PacBio assembly was expected since the paper only used this type of assembly for gap closing of two contigs.
+The Illunima and Nanopore assembly produced 45 contigs in total (15>=1000 bp), the total length was 3,134,737 bp and the size of the largest contig was 840,748 bp. That this assembly would produce a far less similar result to the final assembly from the paper and the PacBio assembly was expected since the paper only used this type of assembly for gap closing of two contigs.
 
 ## BUSCO
-I used BUSCO to evaluate the completeness of the two assemblies. The assemblies were compared to the lineage set _lactobacillales_odb10_ in order to get a meaningful completeness score since _Enterococcus faecium_ belongs to the order _Lactobacillales_. The results can be found in the Tables 1 and 2 below.
+I used BUSCO to evaluate the completeness of the two assemblies. The assemblies were compared to the lineage set _lactobacillales_odb10_ in order to get a meaningful completeness score since _Enterococcus faecium_ belongs to the order _Lactobacillales_. The results can be found in Tables 1 and 2 below.
 
 Table 1: BUSCO results for the PacBio assembly.
 | Category                         | Count | Percentage |
@@ -51,7 +51,7 @@ From the BUSCO results shown in Tables 1 and 2 there appears only one difference
 Since the BUSCO results were similar for both assemblies I chose to proceed with the PacBio assembly since it produced fewer and larger contigs with one covering the entire chromosome.
 
 # Structural and functional annotation
-For annotation of the PacBio assembly Prokka was used, results from the output txt file is shown in Table 3 below.
+For annotation of the PacBio assembly Prokka was used, results from the output txt file is shown in Table 3 below and the corresponding stats for the reference genome can be found in Table 4.
 
 Table 3: Prokka txt output stats.
 | Feature         | Count         |
@@ -69,11 +69,13 @@ Table 4: Stats from reference genome.
 | tRNA            | 70            |
 | tmRNA           | 1             |
 
-
+The results shown in Tables 3 and 4 show that the annotation performed by Prokka was successful and produced similar stats to the reference genome. There are some differences, most notably the number of tRNAs, which could be caused by fragmented genes or non-functional ORFs causing Prokka to predict more coding DNA sequences.
 
 # Synteny comparison
-The synteny comparison was performed Artemis Comparison Tool (ACT) but in order to use this software I first had to produce a comparison file in a compatible format
-The files used for the comparison were _comparison.tab_ (comparison file), _GCA_001750885.1.embl_ (reference genome) and _pacbio.gff_ (annotated assembly from Prokka)
+The synteny comparison was performed Artemis Comparison Tool (ACT) but in order to use this software I first had to produce a comparison file in a compatible format. This was done using BLASTn with the PacBio assembly and the reference genome. The files used for synteny comparison in ACT were _comparison.tab_ (comparison file), _GCA_001750885.1.embl_ (reference genome) and _pacbio.gff_ (annotated assembly from Prokka), the results can e viewed below in Figure 1.
+
+![act](https://github.com/user-attachments/assets/cd87ac18-8aba-4e44-b475-3a0d827ed79b)
+
 
 # RNA-seq data preprocessing
 
