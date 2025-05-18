@@ -1,6 +1,6 @@
 # DNA-seq data preprocessing
 ## Short-reads
-The Illumina short-read data files were quality controlled using _FastQC_. From the reports it was clear that the files had already been preprocessed since there was no sign of any adapters and the quality seemed good. The reads were then preprocessed using Trimmomatic (without adaptor clipping), the difference in quality was not substantial but was improved, although the read lengths were reduced for some reads and there were fewer reads over all.
+The Illumina short-read data files were quality controlled using FastQC. From the reports it was clear that the files had already been preprocessed since there was no sign of any adapters and the quality seemed good. The reads were then preprocessed using Trimmomatic (without adaptor clipping), the difference in quality was not substantial but was improved, although the read lengths were reduced for some reads and there were fewer reads over all.
 
 ## Long-reads
 Neither the PacBio reads nor the Nanopore reads had to be preprocessed before assembly. 
@@ -22,7 +22,7 @@ The PacBio assembly produced 9 contigs, the total length was 3,147,217 bp and th
 The Illunima and Nanopore assembly produced 45 contigs in total (15>=1000 nt), the total length was 3,134,737 bp and the size of the largest contig was 840,748 nt. That this assembly would produce a far less similar result to the final assembly from the paper and the PacBio assembly was expected since the paper only used this type of assembly for gap closing of two contigs.
 
 ## BUSCO
-I used BUSCO to evaluate the completeness of the two assemblies. The assemblies were compared to the lineage set ##lactobacillales_odb10## in order to get a meaningful completeness score since ##Enterococcus faecium## belongs to the order ##Lactobacillales##. The results can be found in the Tables 1 and 2 below.
+I used BUSCO to evaluate the completeness of the two assemblies. The assemblies were compared to the lineage set _lactobacillales_odb10_ in order to get a meaningful completeness score since _Enterococcus faecium_ belongs to the order _Lactobacillales_. The results can be found in the Tables 1 and 2 below.
 
 Table 1: BUSCO results for the PacBio assembly.
 | Category                         | Count | Percentage |
@@ -45,7 +45,7 @@ Table 2: BUSCO results for the Illunima and Nanopore assembly
 | Missing BUSCOs (M)               | 1     | 0.3%       |
 | Total BUSCO Groups Searched      | 402   | 100%       |
 
-From the BUSCO results shown in Tables 1 and 2 there appears only one difference between the two assemblies, namely that there are two BUSCO genes that are fragmented in the PacBio assembly that are complete and single-copy in the Illunima and Nanopore assembly. This small difference could indicate that the Illumina and Nanopore assembly is more complete and cleaner, although this BUSCO run only considers 402 genes which might not be representative of all genes in the ##Enterococcus faecium## E745 genome. Otherwise, the results for both assemblies look promising with there only being one missing gene for both assemblies. The missing gene was ##YggT## is not present in the ##Enterococcus faecium## E745 genome, the reference genome used for this study was [GCA_001750885.1](https://www.ebi.ac.uk/ena/browser/view/GCA_001750885.1) which is the one produced in the paper.
+From the BUSCO results shown in Tables 1 and 2 there appears only one difference between the two assemblies, namely that there are two BUSCO genes that are fragmented in the PacBio assembly that are complete and single-copy in the Illunima and Nanopore assembly. This small difference could indicate that the Illumina and Nanopore assembly is more complete and cleaner, although this BUSCO run only considers 402 genes which might not be representative of all genes in the _Enterococcus faecium_ E745 genome. Otherwise, the results for both assemblies look promising with there only being one missing gene for both assemblies. The missing gene was _YggT_ is not present in the _Enterococcus faecium_ E745 genome, the reference genome used for this study was [GCA_001750885.1](https://www.ebi.ac.uk/ena/browser/view/GCA_001750885.1) which is the one produced in the paper.
 
 ## Conclusion
 Since the BUSCO results were similar for both assemblies I chose to proceed with the PacBio assembly since it produced fewer and larger contigs with one covering the entire chromosome.
@@ -73,7 +73,7 @@ Table 4: Stats from reference genome.
 
 # Synteny comparison
 The synteny comparison was performed Artemis Comparison Tool (ACT) but in order to use this software I first had to produce a comparison file in a compatible format
-The files used for the comparison were ##comparison.tab## (comparison file), ##GCA_001750885.1.embl## (reference genome) and ##pacbio.gff## (annotated assembly from Prokka)
+The files used for the comparison were _comparison.tab_ (comparison file), _GCA_001750885.1.embl_ (reference genome) and _pacbio.gff_ (annotated assembly from Prokka)
 
 # RNA-seq data preprocessing
 
