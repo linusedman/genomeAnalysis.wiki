@@ -44,7 +44,6 @@ RNA-seq | _E. faecium_ strain E745 grown in BHI and heat-inactivated human serum
 * Prokka -  predict genes, rRNAs, tRNAs and other features
 
 ## Synteny comparison
-* MUMmerplot - generate dot plots
 * ACT - visual pairwise comparisons to examine synteny and detect rearrangements
 
 
@@ -63,17 +62,6 @@ RNA-seq | _E. faecium_ strain E745 grown in BHI and heat-inactivated human serum
 
 * DESeq2 - perform differential expression analysis, comparing conditions (BHI vs. human serum) and identifying significantly regulated genes
 
-## Plasmid identification
-
-* Examine Assembly Metrics
-  Review assembly output for contigs with distinct GC content or size that suggest plasmid origin
-
-
-* BLASTn - compare candidate contigs against NCBI Genbank database to identify similarity with known plasmid sequences
-
-
-* Validation
-Check for typical features of plasmids (e.g. origin of replication) and use visualization tools to confirm circularity (IGV and/or MUMmerplot)
 
 # Time frame
 <meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-f20a6115-7fff-d38e-ae93-41621e7ab0c1"><div dir="ltr" style="margin-left:-69.75pt;" align="left">
@@ -98,8 +86,6 @@ Day | Time | Process | Status | Data type | Software | Estimated time
 28/4 |  1 min | Post-mapping analyses | Completed | Alignment (BAM) | SAMtools | ?
 2/5 | 2 h | Differential expression - read counting | Completed | Illumina paired-end reads (FASTQ), Post-mapped alignment (BAM) | Htseq | ~ 2-7 h (1 core)
 9/5 | - | Differential expression - gene identification | Completed | Read counts(CSV) | DESeq2 | ?
-14/5 |   | Plasmid Identification - database comparison | Incompleted | Final assembly (FASTA) | BLASTn | ?
-15/5 |   | Plasmid Identification - visualization | Incompleted | Final assembly (FASTA) | IGV & MUMmerplot | ?
 15/5-23/5 |   | Finalising Wiki | Incompleted | - | GitHub | 8 h
 15/5-27/5 |   | Project presentation - making presentation | Incompleted | - | PowerPoint | 8 h
 28/5 |   | Project presentation - presentation | Incompleted | - | - | 10 + 5 min
