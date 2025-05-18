@@ -17,31 +17,29 @@
 
 # 7/4
 * Revised the project plan according to feedback
-* PacBio assembly completed using Canu
 * Illumina data has been preprocessed using Trimmomatic
 
 
 # 9/4
+* Evaluated FastQC report for trimmed Illumina reads
 * Debugged the script for short- and long-read assembly using spades
-* Assembled trimmed Illumina short- and Nanopore long reads using Spades
 
 # 10/4
 * Assembled Illumina short-reads without trimming and Nanopore long-reads
-* Ran Quast on all three assemblies 
-* Concluded that the PacBio assembly was the best
-* Ran Prokka on the PacBio assembly
 * Made a new PacBio assembly and adjusted the expected genome size to 3.1m
+* Ran Quast on hybrid assembly
+
 
 # 25/4
-* Ran Quast on the new PacBio assembly
-* Evaluated the new PacBio assembly - chose to proceed with the new one
-* Ran Prokka on the new assembly
+* Ran Quast on PacBio assembly
+* Evaluated PacBio assembly
+* Ran Prokka on PacBio assembly
 * Collected reference genome
 * Mapped assembly to reference genome using nucmer
 * Ran FastQC on RNA pair-end trimmed RNA sequences
 
 # 2/5
-* Ran blast to create a comparison file compatible with ACT (.tab)
+* Ran BLASTn to create a comparison file compatible with ACT (.tab)
 * Collected metadata on RNA-seq data
 * Evaluated RNA-seq QC reports and chose to proceed with them
 * Started BWA alignment against the assembly for both BH and serum samples along with file indexing and conversion to BAM-files using samtools
@@ -60,3 +58,10 @@
 # 15/5
 * Differential expression analysis complete
 * Revised scripts to correct paths
+
+# 16/5
+* Expanded the notebook for the project
+
+# 18/5
+* Continued work on the notebook
+* Cleaned up in the file structure
