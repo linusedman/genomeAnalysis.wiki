@@ -80,13 +80,16 @@ Figure 1: Output from ACT comparison of the reference genome and annotated PacBi
 From the results shown in Figure 1 it is clear that there is a good match between the sequences with the entire chromosome (first contig) being aligned collinearly to the reference. Notable here is the fact that my assembly does not share the staring point with the reference, this is the reason why the first sequence of my assembly matches the end of the reference, since it is a circular chromosome this difference is to be expected because the assembly can begin at any position along the chromosome. Thus, the synteny is strong which was to be expected if the assembly was successful, which it evidently was.
 
 # RNA-seq data preprocessing
-
+...
 
 # RNA-seq reads alignment
-
+...
 
 # Post-mapping analyses
-
+...
 
 # Differential expression analysis
+...
 
+# Conclusion
+...
