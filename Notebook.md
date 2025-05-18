@@ -75,7 +75,9 @@ The results shown in Tables 3 and 4 show that the annotation performed by Prokka
 The synteny comparison was performed Artemis Comparison Tool (ACT) but in order to use this software I first had to produce a comparison file in a compatible format. This was done using BLASTn with the PacBio assembly and the reference genome. The files used for synteny comparison in ACT were _comparison.tab_ (comparison file), _GCA_001750885.1.embl_ (reference genome) and _pacbio.gff_ (annotated assembly from Prokka), the results can e viewed below in Figure 1.
 
 ![act](https://github.com/user-attachments/assets/cd87ac18-8aba-4e44-b475-3a0d827ed79b)
+Figure 1: Output from ACT comparison of the reference genome and annotated PacBio assembly. Red lines are forward strand matches and blue lines are reverse strand matches. Only the first contig is used in ACT.
 
+From the results shown in Figure 1 it is clear that there is a good match between the sequences with the entire chromosome (first contig) being aligned collinearly to the reference. Notable here is the fact that my assembly does not share the staring point with the reference, this is the reason why the first sequence of my assembly matches the end of the reference, since it is a circular chromosome this difference is to be expected because the assembly can begin at any position along the chromosome. Thus, the synteny is strong which was to be expected if the assembly was successful, which it evidently was.
 
 # RNA-seq data preprocessing
 
