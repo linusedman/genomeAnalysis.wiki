@@ -96,24 +96,33 @@ The alignment of the RNA-seq reads to the assembly was done using BWA and then t
 
 Table 5: The results of the RNA-seq mapping to the PacBio assembly for each replicate. Serum: ERR1797969, ERR1797970 & ERR1797971. BH: ERR1797972, ERR1797973 & ERR1797974.
 
-| Metric                        | Serum (avg)    | BH (avg)       |
+| Metric                       | Serum (avg)    | BH (avg)       |
 |------------------------------|----------------|----------------|
 | Mapping Rate                 | 98.3%          | 98.6%          |
 | Properly Paired              | 96.2%          | 96.8%          |
-| Supplementary Alignments     | ~34,800        | ~23,200        |
-| Singletons                   | ~1,850         | ~1,160         |
-| Inter-chromosomal Mates      | ~6,200         | ~2,300         |
+| Supplementary Alignments     | 34,462         | 23,230         |
+| Singletons                   | 1,850          | 1,161          |
+| Inter-chromosomal Mates      | 6,211          | 2,337          |
 | Duplicates                   | 0              | 0              |
 
 Table 6: Summary table of the results for BH and serum samples.
 
-From the results in Tables 5 and 6 we can observe that all samples show a high read mapping level (>98%) which indicates that the quality of the RNA-seq data was high and preprocessed properly, as well as the fact that the PacBio assembly was highly accurate. All samples also show a high rate of properly paired reads (>96%) which further supports the high quality level of RNA-seq data. However, regarding the levels of supplementary aligned reads, singletons and reads with inter-chromosomal mates we can observe a large difference between serum and BH samples. This could indicate ...
-
-The number of duplicates is 0 for all samples which is the case since I did not specify the script to count duplicates.
-
+From the results in Tables 5 and 6 we can observe that all samples show a high read mapping level (>98%) which indicates that the quality of the RNA-seq data was high and preprocessed properly, as well as the fact that the PacBio assembly was highly accurate. All samples also show a high rate of properly paired reads (>96%) which further supports the high quality level of RNA-seq data. However, regarding the levels of supplementary aligned reads, singletons and reads with inter-chromosomal mates we can observe a difference between serum and BH samples. This could result from challenges with library preparations of the serum samples. Over all the levels are quite low and the reads with inter-chromosomal mates is likely caused. at least to some extent, by inaccuracies in the assembly. The number of duplicates is 0 for all samples which is the case since I did not specify the script to count duplicates. In conclusion, the read mapping was successful, of high quality and thus, suitable for use in the differential expression analysis.
 
 # Differential expression analysis
-...
+The first step of the differential expression analysis was read counting, this was done using HTSeq. After this was done the count files were downloaded from UPPMAX to my own computer on which I used the R libary DESeq2 to perform the differential expression analysis. This analysis produced several plots, a PCA plot showing the clustering of the different samples (first two principal components) is found in Figure 2, a volcano plot highlighting the 5 most up/down regulated genes is found in Figure 3 and a heatmap showing the 10 most up/down regulated genes can be found in Figure 4.
+
+![pca_plot_v2](https://github.com/user-attachments/assets/66e126f2-1439-4545-a37f-2310c76891c9)
+
+Figure 2:
+
+![volcano_plot_top10_labeled_manual_both](https://github.com/user-attachments/assets/d0f8a9ae-15de-4fa4-9ebe-2df93e288d2e)
+
+Figure 3:
+
+![heatmap_top20_log2FC_genes](https://github.com/user-attachments/assets/1fc1d57d-53f2-41dc-b034-d64a0dcec779)
+
+Figure 4:
 
 # Conclusion
 ...
