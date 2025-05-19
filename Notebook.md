@@ -10,7 +10,7 @@ Neither the PacBio reads nor the Nanopore reads had to be preprocessed before as
 Using Canu the PacBio reads were assembled, after reviewing the paper I chose an expected genome size of 3.1m.
 
 ## Short- and long-read assembly
-Using SPAdes the Illumina short-reads and Nanopore long-reads were assembled, similarly to the PacBio assembly I also did this step twice. This first time I used the the trimmed Illumina data, thinking that the increased quality would allow for a better assembly. However, I was not satisfied with the result from the this assembly so I did it once more with the original data. I thought the original data might help since it contained more reads and longer reads.
+Using SPAdes the Illumina short-reads and Nanopore long-reads were assembled using the original data.
 
 # Assembly evaluation
 
@@ -80,13 +80,12 @@ Figure 1: Output from ACT comparison of the reference genome and annotated PacBi
 From the results shown in Figure 1 it is clear that there is a good match between the sequences with the entire chromosome (first contig) being aligned collinearly to the reference. Notable here is the fact that my assembly does not share the staring point with the reference, this is the reason why the first sequence of my assembly matches the end of the reference, since it is a circular chromosome this difference is to be expected because the assembly can begin at any position along the chromosome. Thus, the synteny is strong which was to be expected if the assembly was successful, which it evidently was.
 
 # RNA-seq data preprocessing
-...
+Similaly to the Illumina DNA reads the Illumina RNA reads were first quality controlled using FastQC then trimmed and quality controlled once more after trimming. The quality before trimming was over all good with sequences in the range 50-100 bp, although there were some potetial problematic stats highlithed in the report. Namely the Sequence Duplication Levels and Overrepresented sequences, which would be indicative of issues (e.g. PCR amplification bias and adaptor contamination) if these were DNA-seq results. In this case we are evaluating RNA-seq data so this is likely the result of some genes being highly expressed, rRNA contamination and some adaptor remaining (which is shown in the report to be the case). After trimming the quality of the reads was not notably improved and the only major difference was a reduced number of sequences and shorter sequences. Thus, I chose to proceed with the original data since it was comprised of more and longer sequences.
 
-# RNA-seq reads alignment
-...
+# RNA-seq reads alignment & Post-mapping analyses
+The alignment of the RNA-seq reads to the assembly was done using BWA and then to convert the SAM files to BAM files, sort and index them, I used SAMtools 
 
-# Post-mapping analyses
-...
+
 
 # Differential expression analysis
 ...
