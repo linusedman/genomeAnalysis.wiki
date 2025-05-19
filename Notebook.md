@@ -85,6 +85,7 @@ Similaly to the Illumina DNA reads the Illumina RNA reads were first quality con
 # RNA-seq reads alignment & Post-mapping analyses
 The alignment of the RNA-seq reads to the assembly was done using BWA and then to convert the SAM files to BAM files, sort and index them, I used SAMtools. This was done for each replicate for both BH and serum samples. The results of the mapping can be viewed in Table 5 and a summary can be found in Table 6.
 
+Table 5: The results of the RNA-seq mapping to the PacBio assembly for each replicate. Serum: ERR1797969, ERR1797970 & ERR1797971. BH: ERR1797972, ERR1797973 & ERR1797974.
 | Sample ID      | Total Reads | Primary Alignments | Secondary Alignments | Supplementary Alignments | Duplicates | Primary Duplicates | Mapped Reads | Primary Mapped Reads | Paired Reads | Read1     | Read2     | Properly Paired | Both Mates Mapped | Singletons | Mate Mapped to Different Chr | Mate to Different Chr (MAPQ ≥ 5) |
 |----------------|-------------|---------------------|------------------------|---------------------------|------------|---------------------|---------------|-----------------------|---------------|------------|------------|------------------|----------------------|-------------|------------------------------|------------------------------|
 | ERR1797969     | 26172327    | 26141126            | 0                      | 31201                     | 0          | 0                   | 25715181      | 25683980              | 26141126      | 13070563   | 13070563   | 25110412         | 25682296              | 1684        | 5534                         | 2364                         |
@@ -94,8 +95,7 @@ The alignment of the RNA-seq reads to the assembly was done using BWA and then t
 | ERR1797973     | 27418669    | 27395308            | 0                      | 23361                     | 0          | 0                   | 27048913      | 27025552              | 27395308      | 13697654   | 13697654   | 26524664         | 27024298              | 1254        | 2480                         | 1328                         |
 | ERR1797974     | 24849671    | 24827942            | 0                      | 21729                     | 0          | 0                   | 24510715      | 24488986              | 24827942      | 12413971   | 12413971   | 24038102         | 24487890              | 1096        | 2116                         | 1051                         |
 
-Table 5: The results of the RNA-seq mapping to the PacBio assembly for each replicate. Serum: ERR1797969, ERR1797970 & ERR1797971. BH: ERR1797972, ERR1797973 & ERR1797974.
-
+Table 6: Summary table of the results for BH and serum samples.
 | Metric                       | Serum (avg)    | BH (avg)       |
 |------------------------------|----------------|----------------|
 | Mapping Rate                 | 98.3%          | 98.6%          |
@@ -105,8 +105,6 @@ Table 5: The results of the RNA-seq mapping to the PacBio assembly for each repl
 | Inter-chromosomal Mates      | 6,211          | 2,337          |
 | Duplicates                   | 0              | 0              |
 
-Table 6: Summary table of the results for BH and serum samples.
-
 From the results in Tables 5 and 6 we can observe that all samples show a high read mapping level (>98%) which indicates that the quality of the RNA-seq data was high and preprocessed properly, as well as the fact that the PacBio assembly was highly accurate. All samples also show a high rate of properly paired reads (>96%) which further supports the high quality level of RNA-seq data. However, regarding the levels of supplementary aligned reads, singletons and reads with inter-chromosomal mates we can observe a difference between serum and BH samples. This could result from challenges with library preparations of the serum samples. Over all the levels are quite low and the reads with inter-chromosomal mates is likely caused. at least to some extent, by inaccuracies in the assembly. The number of duplicates is 0 for all samples which is the case since I did not specify the script to count duplicates. In conclusion, the read mapping was successful, of high quality and thus, suitable for use in the differential expression analysis.
 
 # Differential expression analysis
@@ -114,15 +112,82 @@ The first step of the differential expression analysis was read counting, this w
 
 ![pca_plot_v2](https://github.com/user-attachments/assets/66e126f2-1439-4545-a37f-2310c76891c9)
 
-Figure 2: This figure shows a PCA plot of the gene expression of the different samples of the two most prominent principal components. The first principal component comprises 99% of the variance 
+Figure 2: This figure shows a PCA plot of the gene expression of the different samples of the two most prominent principal components. The first principal component comprises 99% of the variance, meaning it dominates and by itself determines the clustering of the samples.
 
-![volcano_plot_top10_labeled_manual_both](https://github.com/user-attachments/assets/d0f8a9ae-15de-4fa4-9ebe-2df93e288d2e)
+From the results shown in Figure 2 it is clear that the samples for each condition cluster together since we only take the first principal component into consideration because of its 99% contribution to the variance. This shows us that there is a substantial difference between the gene expression of the two different conditions. 
 
-Figure 3:
+![volcano_plot_top10_labeled_manual_both](https://github.com/user-attachments/assets/778888c1-c477-4676-85eb-c78d5d8f4335)
+
+Figure 3: This is a volcano plot of the differential expression between serum and BH with the fold change in log2 scale on the x-axis and the adjusted P-value (q) in -log10 scale on the y-axis and the 5 most up/down regulated genes labeled with gene names.
 
 ![heatmap_top20_log2FC_genes](https://github.com/user-attachments/assets/1fc1d57d-53f2-41dc-b034-d64a0dcec779)
 
-Figure 4:
+Figure 4: Heatmap showing the 10 most up/down regulated genes for each sample with the color representing Z-score.
+
+The Z-score is calculated using the formula:
+
+$$
+Z = \frac{X - \mu}{\sigma}
+$$
+
+Where:
+
+* \( X \) = gene expression in one sample
+* \( \mu \) = mean of values for that gene across all samples  
+* \( \sigma \) = standard deviation for that gene across all samples  
+
+
+From the volcano plot in Figure 3 and the heatmap in Figure 4 we can observe that there is a large difference between the the serum and BH samples regarding gene expression. The genes identified here are similar to the ones identified in the paper, the results from my analysis is summarized in Table 7 and a summary of the results form the paper can be found in Table 8.
+
+Table 7: 10 most up/down regulated genes in serum compared to BH in this analysis
+| Gene Name             | Fold Change | Product                                                            |
+|-----------------------|-------------|---------------------------------------------------------------------|
+| purS                 | 667.2287441 | Phosphoribosylformylglycinamidine synthase subunit PurS           |
+| purQ                 | 576.6547775 | Phosphoribosylformylglycinamidine synthase subunit PurQ           |
+| purC                 | 512.8526872 | Phosphoribosylaminoimidazole-succinocarboxamide synthase          |
+| purL                 | 486.3444996 | Phosphoribosylformylglycinamidine synthase subunit PurL           |
+| purF                 | 444.8723871 | Amidophosphoribosyltransferase                                     |
+| purM                 | 340.0211409 | Phosphoribosylformylglycinamidine cyclo-ligase                     |
+| purH                 | 320.8155292 | Bifunctional purine biosynthesis protein PurH                      |
+| purD                 | 311.8809024 | Phosphoribosylamine--glycine ligase                                |
+| purN                 | 272.8905353 | Phosphoribosylglycinamide formyltransferase                        |
+| -                    | 215.1410717 | hypothetical protein                                               |
+| accB                 | 0.026777098 | Biotin carboxyl carrier protein of acetyl-CoA carboxylase          |
+| fabF                 | 0.026461308 | 3-oxoacyl-[acyl-carrier-protein] synthase 2                        |
+| fabZ_1               | 0.024578196 | 3-hydroxyacyl-[acyl-carrier-protein] dehydratase FabZ              |
+| glcR                 | 0.023596650 | HTH-type transcriptional repressor GlcR                            |
+| lacS                 | 0.023349567 | Lactose permease                                                   |
+| fabG_1               | 0.022332207 | 3-oxoacyl-[acyl-carrier-protein] reductase FabG                    |
+| fruA_5               | 0.022235784 | PTS system fructose-specific EIIABC component                      |
+| fabD                 | 0.020134316 | Malonyl CoA-acyl carrier protein transacylase                      |
+| acpA                 | 0.019286393 | Acyl carrier protein                                               |
+| lacC_1               | 0.015397366 | Tagatose-6-phosphate kinase                                        |
+
+Table 8: 10 most up/down regulated genes in serum compared to BH from the paper (with two predicted RNAs removed)
+| Gene Name | Fold Change | Product                                                    |
+|-----------|-------------|------------------------------------------------------------|
+| purL      | 422.56      | Phosphoribosylformylglycinamidine synthase 2               |
+| purM      | 322.70      | Phosphoribosylformylglycinamidine cyclo-ligase             |
+| purH      | 287.82      | Bifunctional purine biosynthesis protein PurH              |
+| purD      | 266.60      | Phosphoribosylamine--glycine ligase                        |
+| purN      | 260.33      | Phosphoribosylglycinamide formyltransferase                |
+| -         | 202.95      | hypothetical protein                                       |
+| gspA_2    | 197.50      | General stress protein A                                   |
+| gspA_1    | 196.00      | General stress protein A                                   |
+| corA_2    | 175.33      | Magnesium transport protein CorA                           |
+| chbC      | 173.50      | N,N'-diacetylchitobiose permease IIC component             |
+| cfiB_2    | 0.02        | 2-oxoglutarate carboxylase small subunit                   |
+| fabZ_2    | 0.02        | 3-hydroxyacyl-[acyl-carrier-protein] dehydratase FabZ      |
+| fabF      | 0.02        | 3-oxoacyl-[acyl-carrier-protein] synthase 2                |
+| bglF_4    | 0.02        | PTS system beta-glucoside-specific EIIBCA component        |
+| fabG_4    | 0.02        | 3-oxoacyl-[acyl-carrier-protein] reductase FabG            |
+| glcR_2    | 0.02        | HTH-type transcriptional repressor GlcR                    |
+| fruA_4    | 0.02        | PTS system fructose-specific EIIABC component              |
+| fabD      | 0.02        | Malonyl CoA-acyl carrier protein transacylase              |
+| acpA_1    | 0.02        | Acyl carrier protein                                       |
+| lacC_1    | 0.01        | Tagatose-6-phosphate kinase                                |
+
+The results in Tables 7 and 8 clearly show that the most up regulated genes identified in this analysis were similar to the ones identified in the paper, namely proteins related to nucleotide biosynthesis. The most down regulated genes are either related to fatty acid synthesis or related to metabolism of fructose, lactose or galactose which is similar to the results form the paper. This is likely caused by the lack of any non-glucose sugars in the serum and a conservation of energy.
 
 # Conclusion
 ...
