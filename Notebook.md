@@ -124,7 +124,7 @@ Figure 3: This is a volcano plot of the differential expression between serum an
 
 Figure 4: Heatmap showing the 10 most up/down regulated genes for each sample with the color representing Z-score.
 
-The Z-score is calculated using the formula:
+Z-score formula:
 
 $$
 Z = \frac{X - \mu}{\sigma}
@@ -140,12 +140,12 @@ Where:
 From the volcano plot in Figure 3 and the heatmap in Figure 4 we can observe that there is a large difference between the the serum and BH samples regarding gene expression. The genes identified here are similar to the ones identified in the paper, the results from my analysis is summarized in Table 7 and a summary of the results form the paper can be found in Table 8.
 
 Table 7: 10 most up/down regulated genes in serum compared to BH in this analysis
-| Gene Name             | Fold Change | Product                                                            |
-|-----------------------|-------------|---------------------------------------------------------------------|
-| purS                 | 667.2287441 | Phosphoribosylformylglycinamidine synthase subunit PurS           |
-| purQ                 | 576.6547775 | Phosphoribosylformylglycinamidine synthase subunit PurQ           |
-| purC                 | 512.8526872 | Phosphoribosylaminoimidazole-succinocarboxamide synthase          |
-| purL                 | 486.3444996 | Phosphoribosylformylglycinamidine synthase subunit PurL           |
+| Gene Name            | Fold Change | Product                                                            |
+|----------------------|-------------|--------------------------------------------------------------------|
+| purS                 | 667.2287441 | Phosphoribosylformylglycinamidine synthase subunit PurS            |
+| purQ                 | 576.6547775 | Phosphoribosylformylglycinamidine synthase subunit PurQ            |
+| purC                 | 512.8526872 | Phosphoribosylaminoimidazole-succinocarboxamide synthase           |
+| purL                 | 486.3444996 | Phosphoribosylformylglycinamidine synthase subunit PurL            |
 | purF                 | 444.8723871 | Amidophosphoribosyltransferase                                     |
 | purM                 | 340.0211409 | Phosphoribosylformylglycinamidine cyclo-ligase                     |
 | purH                 | 320.8155292 | Bifunctional purine biosynthesis protein PurH                      |
@@ -192,4 +192,4 @@ The results in Tables 7 and 8 clearly show that the most up regulated genes iden
 # Summay & conclusions
 In this analysis I have used DNA-seq data to produce both a long-read assembly using PacBio reads and a long- and short-read assembly using both Illumina and Nanopore reads. These assemblies were then evaluated and the PacBio assembly was chosen for further analyses. The assembly was then annotated and then the synteny, in comparison to the reference genome, was evaluated. Then the analysis moved on to the RNA-seq data which used for read mapping and then read counting. When this was completed the differential expression analysis could be completed and the most up/down regulated genes in serum compared to BH could be identified the analysis was thus complete.
 
-These genes were for the most part the same or similar genes to the ones identified in the paper  
+These genes were the same or similar genes to the ones identified in the paper which ...
