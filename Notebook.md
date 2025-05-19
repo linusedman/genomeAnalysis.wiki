@@ -83,7 +83,7 @@ From the results shown in Figure 1 it is clear that there is a good match betwee
 Similaly to the Illumina DNA reads the Illumina RNA reads were first quality controlled using FastQC then trimmed and quality controlled once more after trimming. The quality before trimming was over all good with sequences in the range 50-100 bp, although there were some potetial problematic stats highlithed in the report. Namely the Sequence Duplication Levels and Overrepresented sequences, which would be indicative of issues (e.g. PCR amplification bias and adaptor contamination) if these were DNA-seq results. In this case we are evaluating RNA-seq data so this is likely the result of some genes being highly expressed, rRNA contamination and some adaptor remaining (which is shown in the report to be the case). After trimming the quality of the reads was not notably improved and the only major difference was a reduced number of sequences and shorter sequences. Thus, I chose to proceed with the original data since it was comprised of more and longer sequences.
 
 # RNA-seq reads alignment & Post-mapping analyses
-The alignment of the RNA-seq reads to the assembly was done using BWA and then to convert the SAM files to BAM files, sort and index them, I used SAMtools. This was done for each replicate for both BH and serum samples.
+The alignment of the RNA-seq reads to the assembly was done using BWA and then to convert the SAM files to BAM files, sort and index them, I used SAMtools. This was done for each replicate for both BH and serum samples. The results of the mapping can be viewed in Table 5 below.
 
 | Sample ID      | Total Reads | Primary Alignments | Secondary Alignments | Supplementary Alignments | Duplicates | Primary Duplicates | Mapped Reads | Primary Mapped Reads | Paired Reads | Read1     | Read2     | Properly Paired | Both Mates Mapped | Singletons | Mate Mapped to Different Chr | Mate to Different Chr (MAPQ ≥ 5) |
 |----------------|-------------|---------------------|------------------------|---------------------------|------------|---------------------|---------------|-----------------------|---------------|------------|------------|------------------|----------------------|-------------|------------------------------|------------------------------|
@@ -93,6 +93,9 @@ The alignment of the RNA-seq reads to the assembly was done using BWA and then t
 | ERR1797972     | 27538352    | 27513752            | 0                      | 24600                     | 0          | 0                   | 27149178      | 27124578              | 27513752      | 13756876   | 13756876   | 26619908         | 27123444              | 1134        | 2416                         | 1241                         |
 | ERR1797973     | 27418669    | 27395308            | 0                      | 23361                     | 0          | 0                   | 27048913      | 27025552              | 27395308      | 13697654   | 13697654   | 26524664         | 27024298              | 1254        | 2480                         | 1328                         |
 | ERR1797974     | 24849671    | 24827942            | 0                      | 21729                     | 0          | 0                   | 24510715      | 24488986              | 24827942      | 12413971   | 12413971   | 24038102         | 24487890              | 1096        | 2116                         | 1051                         |
+Table 5: The results of the RNA-seq mapping to the PacBio assembly for each replicate. Serum: ERR1797969, ERR1797970 & ERR1797971. BH: ERR1797972, ERR1797973 & ERR1797974.
+
+The results shown in Table 5 we can tell that the mapping was 
 
 
 # Differential expression analysis
