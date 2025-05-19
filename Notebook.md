@@ -83,8 +83,11 @@ From the results shown in Figure 1 it is clear that there is a good match betwee
 Similaly to the Illumina DNA reads the Illumina RNA reads were first quality controlled using FastQC then trimmed and quality controlled once more after trimming. The quality before trimming was over all good with sequences in the range 50-100 bp, although there were some potetial problematic stats highlithed in the report. Namely the Sequence Duplication Levels and Overrepresented sequences, which would be indicative of issues (e.g. PCR amplification bias and adaptor contamination) if these were DNA-seq results. In this case we are evaluating RNA-seq data so this is likely the result of some genes being highly expressed, rRNA contamination and some adaptor remaining (which is shown in the report to be the case). After trimming the quality of the reads was not notably improved and the only major difference was a reduced number of sequences and shorter sequences. Thus, I chose to proceed with the original data since it was comprised of more and longer sequences.
 
 # RNA-seq reads alignment & Post-mapping analyses
-The alignment of the RNA-seq reads to the assembly was done using BWA and then to convert the SAM files to BAM files, sort and index them, I used SAMtools 
+The alignment of the RNA-seq reads to the assembly was done using BWA and then to convert the SAM files to BAM files, sort and index them, I used SAMtools. This was done for each replicate for both BH and serum samples.
 
+| Sample ID      | Total Reads | Primary Alignments | Secondary Alignments | Supplementary Alignments | Duplicates | Primary Duplicates | Mapped Reads | Primary Mapped Reads | Paired Reads | Read1 | Read2 | Properly Paired | Both Mates Mapped | Singletons | Mate Mapped to Different Chr | Mate to Different Chr (MAPQ ≥ 5) |
+|----------------|-------------|---------------------|------------------------|---------------------------|------------|---------------------|---------------|-----------------------|---------------|--------|--------|------------------|----------------------|-------------|------------------------------|------------------------------|
+| sample_name    | 27538352    | 27513752            | 0                      | 24600                     | 0          | 0                   | 27149178      | 27124578              | 27513752      | 13756876 | 13756876 | 26619908         | 27123444              | 1134        | 2416                         | 1241                         |
 
 
 # Differential expression analysis
