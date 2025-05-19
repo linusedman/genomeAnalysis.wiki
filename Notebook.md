@@ -114,7 +114,7 @@ The first step of the differential expression analysis was read counting, this w
 
 ![pca_plot_v2](https://github.com/user-attachments/assets/66e126f2-1439-4545-a37f-2310c76891c9)
 
-Figure 2:
+Figure 2: This figure shows a PCA plot of the gene expression of the different samples of the two most prominent principal components. The first principal component comprises 99% of the variance 
 
 ![volcano_plot_top10_labeled_manual_both](https://github.com/user-attachments/assets/d0f8a9ae-15de-4fa4-9ebe-2df93e288d2e)
 
