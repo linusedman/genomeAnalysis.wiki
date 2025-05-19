@@ -132,9 +132,9 @@ $$
 
 Where:
 
-* \( X \) = gene expression in one sample
-* \( \mu \) = mean of values for that gene across all samples  
-* \( \sigma \) = standard deviation for that gene across all samples  
+* $$\( X \)$$ = gene expression in one sample
+* $$\( \mu \)$$ = mean of values for that gene across all samples  
+* $$\( \sigma \)$$ = standard deviation for that gene across all samples  
 
 
 From the volcano plot in Figure 3 and the heatmap in Figure 4 we can observe that there is a large difference between the the serum and BH samples regarding gene expression. The genes identified here are similar to the ones identified in the paper, the results from my analysis is summarized in Table 7 and a summary of the results form the paper can be found in Table 8.
