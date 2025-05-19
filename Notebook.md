@@ -187,7 +187,9 @@ Table 8: 10 most up/down regulated genes in serum compared to BH from the paper 
 | acpA_1    | 0.02        | Acyl carrier protein                                       |
 | lacC_1    | 0.01        | Tagatose-6-phosphate kinase                                |
 
-The results in Tables 7 and 8 clearly show that the most up regulated genes identified in this analysis were similar to the ones identified in the paper, namely proteins related to nucleotide biosynthesis. The most down regulated genes are either related to fatty acid synthesis or related to metabolism of fructose, lactose or galactose which is similar to the results form the paper. This is likely caused by the lack of any non-glucose sugars in the serum and a conservation of energy.
+The results in Tables 7 and 8 clearly show that the most up regulated genes identified in this analysis were similar to the ones identified in the paper, namely proteins related to nucleotide biosynthesis. The most down regulated genes are either related to fatty acid synthesis or related to metabolism of fructose, lactose or galactose which is similar to the results form the paper. This is likely caused by the lack of any non-glucose sugars in the serum and the fatty acid synthesis could be down regulated in order to conserve energy.
 
-# Conclusion
-...
+# Summay & conclusions
+In this analysis I have used DNA-seq data to produce both a long-read assembly using PacBio reads and a long- and short-read assembly using both Illumina and Nanopore reads. These assemblies were then evaluated and the PacBio assembly was chosen for further analyses. The assembly was then annotated and then the synteny, in comparison to the reference genome, was evaluated. Then the analysis moved on to the RNA-seq data which used for read mapping and then read counting. When this was completed the differential expression analysis could be completed and the most up/down regulated genes in serum compared to BH could be identified the analysis was thus complete.
+
+These genes were for the most part the same or similar genes to the ones identified in the paper  
