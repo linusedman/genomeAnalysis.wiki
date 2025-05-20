@@ -8,11 +8,11 @@ To get a 4:
 1. What is the structure of a FASTQ file? How is the quality of the data stored in
 the FASTQ files and how are paired reads identified?
 
-Answer: The file begins with a header (starting with "@") followed by the sequence, what then sets this file type apart from common fasta files is the fact that the then also two more fileds. One beginning with "+" and then the quality scores as single ASCII characters corresponding to each sequenced nucleotide.
+Answer: The file begins with a header (starting with "@") followed by the nucleotide sequence, what then sets this file type apart from common fasta files is the fact that it also has two more fileds. One beginning with "+" and then the quality scores as single ASCII characters corresponding to each sequenced nucleotide.
 
 2. What is read preprocessing?
 
-Answer: Read preprocessing includes both quality control steps as well as sequence trimming. The first step is to perform a quality control of the sequence data, the the data is trimmed to remove low quality bases and adaptors. The last step is to perform a quality control after trimming to check if the trimming was effective or not.
+Answer: Read preprocessing includes both quality control steps as well as sequence trimming. The first step is to perform a quality control of the sequence data to , the data is trimmed to remove low quality bases and adaptors. The last step is to perform a quality control after trimming to check if the trimming was effective or not.
 
 3. What parameters are of interest when looking into read quality?
 
