@@ -19,7 +19,7 @@ Using SPAdes the Illumina short-reads and Nanopore long-reads were assembled usi
 The PacBio assembly produced 9 contigs, the total length was 3,147,217 bp and the size of the largest contig was 2,775,133 bp. Compared to Zhang et al. (2017) where they identified one chromosome and 6 plasmids (7 contigs), the size of the chromosome was 2,765,010 bp and the genome size including all 6 plasmids was determined to be 3,168,410 bp. There are some differences as can be expected since this assembly only used PacBio reads with Canu while Zhang et al. (2017) used PacBio reads with Celera assembler and then corrected with BWA by aligning Illumina reads. In order to close remaining gaps Zhang et al. (2017) used both gap spanning PCR and also assembled Illumina and Nanopore reads using SPAdes. Considering this vastly more complex method I consider the results produced by Canu to be resonable, since the chromosome has is contained within a single contig (although to perfectly assembled) and the total size of the assembly is similar to the genome size.
 
 ### Short- and long-read assembly
-The Illunima and Nanopore assembly produced 45 contigs in total (15>=1000 bp), the total length was 3,134,737 bp and the size of the largest contig was 840,748 bp. That this assembly would produce a far less similar result to the final assembly from the paper and the PacBio assembly was expected since the paper only used this type of assembly for gap closing of two contigs.
+The Illunima and Nanopore assembly produced 45 contigs in total (15>=1000 bp), the total length was 3,134,737 bp and the size of the largest contig was 840,748 bp. That this assembly would produce a far less similar result to the final assembly from Zhang et al. (2017) and the PacBio assembly was expected since Zhang et al. (2017) only used this type of assembly for gap closing of two contigs.
 
 ## BUSCO
 I used BUSCO to evaluate the completeness of the two assemblies. The assemblies were compared to the lineage set _lactobacillales_odb10_ in order to get a meaningful completeness score since _Enterococcus faecium_ belongs to the order _Lactobacillales_. The results can be found in Tables 1 and 2 below.
@@ -45,7 +45,7 @@ Table 2: BUSCO results for the Illunima and Nanopore assembly
 | Missing BUSCOs (M)               | 1     | 0.3%       |
 | Total BUSCO Groups Searched      | 402   | 100%       |
 
-From the BUSCO results shown in Tables 1 and 2 there appears only one difference between the two assemblies, namely that there are two BUSCO genes that are fragmented in the PacBio assembly that are complete and single-copy in the Illunima and Nanopore assembly. This small difference could indicate that the Illumina and Nanopore assembly is more complete and cleaner, although this BUSCO run only considers 402 genes which might not be representative of all genes in the _Enterococcus faecium_ E745 genome. Otherwise, the results for both assemblies look promising with there only being one missing gene for both assemblies. The missing gene was _YggT_ which is not present in the _Enterococcus faecium_ E745 reference genome, the reference genome used for this study was [GCA_001750885.1](https://www.ebi.ac.uk/ena/browser/view/GCA_001750885.1) which is the one produced in the paper.
+From the BUSCO results shown in Tables 1 and 2 there appears only one difference between the two assemblies, namely that there are two BUSCO genes that are fragmented in the PacBio assembly that are complete and single-copy in the Illunima and Nanopore assembly. This small difference could indicate that the Illumina and Nanopore assembly is more complete and cleaner, although this BUSCO run only considers 402 genes which might not be representative of all genes in the _Enterococcus faecium_ E745 genome. Otherwise, the results for both assemblies look promising with there only being one missing gene for both assemblies. The missing gene was _YggT_ which is not present in the _Enterococcus faecium_ E745 reference genome, the reference genome used for this study was [GCA_001750885.1](https://www.ebi.ac.uk/ena/browser/view/GCA_001750885.1) which is the one produced in Zhang et al. (2017).
 
 ## Conclusion
 Since the BUSCO results were similar for both assemblies I chose to proceed with the PacBio assembly since it produced fewer and larger contigs with one covering the entire chromosome.
@@ -137,7 +137,7 @@ Where:
 * $$\ \sigma \$$ = standard deviation for that gene across all samples  
 
 
-From the volcano plot in Figure 3 and the heatmap in Figure 4 we can observe that there is a large difference between the the serum and BH samples regarding gene expression. The genes identified here are similar to the ones identified in the paper, the results from my analysis is summarized in Table 7 and a summary of the results form the paper can be found in Table 8.
+From the volcano plot in Figure 3 and the heatmap in Figure 4 we can observe that there is a large difference between the the serum and BH samples regarding gene expression. The genes identified here are similar to the ones identified in Zhang et al. (2017), the results from my analysis is summarized in Table 7 and a summary of the results form Zhang et al. (2017) can be found in Table 8.
 
 Table 7: 10 most up/down regulated genes in serum compared to BH in this analysis
 | Gene Name            | Fold Change | Product                                                            |
@@ -163,7 +163,7 @@ Table 7: 10 most up/down regulated genes in serum compared to BH in this analysi
 | acpA                 | 0.019286393 | Acyl carrier protein                                               |
 | lacC_1               | 0.015397366 | Tagatose-6-phosphate kinase                                        |
 
-Table 8: 10 most up/down regulated genes in serum compared to BH from the paper (with two predicted RNAs removed)
+Table 8: 10 most up/down regulated genes in serum compared to BH from Zhang et al. (2017) (with two predicted RNAs removed)
 | Gene Name | Fold Change | Product                                                    |
 |-----------|-------------|------------------------------------------------------------|
 | purL      | 422.56      | Phosphoribosylformylglycinamidine synthase 2               |
@@ -187,9 +187,9 @@ Table 8: 10 most up/down regulated genes in serum compared to BH from the paper 
 | acpA_1    | 0.02        | Acyl carrier protein                                       |
 | lacC_1    | 0.01        | Tagatose-6-phosphate kinase                                |
 
-The results in Tables 7 and 8 clearly show that the most up regulated genes identified in this analysis were similar to the ones identified in the paper, namely proteins related to nucleotide biosynthesis. The most down regulated genes are either related to fatty acid synthesis or related to metabolism of fructose, lactose or galactose which is similar to the results form the paper. This is likely caused by the lack of any non-glucose sugars in the serum and the fatty acid synthesis could be down regulated in order to conserve energy.
+The results in Tables 7 and 8 clearly show that the most up regulated genes identified in this analysis were similar to the ones identified in Zhang et al. (2017), namely proteins related to nucleotide biosynthesis. The most down regulated genes are either related to fatty acid synthesis or related to metabolism of fructose, lactose or galactose which is similar to the results form Zhang et al. (2017). This is likely caused by the lack of any non-glucose sugars in the serum and the fatty acid synthesis could be down regulated in order to conserve energy.
 
 # Summay & conclusions
 In this analysis I have used DNA-seq data to produce both a long-read assembly using PacBio reads and a long- and short-read assembly using both Illumina and Nanopore reads. These assemblies were then evaluated and the PacBio assembly was chosen for further analyses. The assembly was then annotated and then the synteny, in comparison to the reference genome, was evaluated. Then the analysis moved on to the RNA-seq data which used for read mapping and then read counting. When this was completed the differential expression analysis could be completed and the most up/down regulated genes in serum compared to BH could be identified the analysis was thus complete.
 
-These genes were the same or similar genes to the ones identified in the paper which I would consider to be a success since the pipeline used in my analysis was not the same as the one used in the paper. The quality of the PacBio assembly was not up to the same standard as the final assembly from the paper which used a much more elaborate method. However, this difference was small enough to still produce similar results which allowed me to reach similar conclusions as the paper.
+These genes were the same or similar genes to the ones identified in Zhang et al. (2017) which I would consider to be a success since the pipeline used in my analysis was not the same as the one used in Zhang et al. (2017). The quality of the PacBio assembly was not up to the same standard as the final assembly from Zhang et al. (2017) which used a much more elaborate method. However, this difference was small enough to still produce similar results which allowed me to reach similar conclusions as Zhang et al. (2017).
