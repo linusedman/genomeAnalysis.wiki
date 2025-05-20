@@ -39,7 +39,16 @@ Answer: It means to take preprocessed reads (fastq files) and assembling the rea
 
 5. What information can you get from the plots and reports given by the
 assembler (if you get any)?
-...
+The Canu results include:
+* Number of contigs - 8, total length 3132201 bp
+* Number of bubbles - 1, total length 15016 bp
+* unassembled sequences - 29, total length 153815 bp
+* N50 - 2,775,133
+* L50 - 1
+
+The SPAdes results include:
+
+
 
 6. What intermediate steps generate informative output about the assembly?
 
