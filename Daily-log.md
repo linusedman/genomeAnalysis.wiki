@@ -65,3 +65,6 @@
 # 18/5
 * Continued work on the notebook
 * Cleaned up in the file structure
+
+# 19/5
+* Continued work on the notebook
