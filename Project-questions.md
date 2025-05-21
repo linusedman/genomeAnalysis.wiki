@@ -1,8 +1,9 @@
 # Questions for higher grades
 Paper 1, 2, 4:
-DO NOT ANSWER: Q29 in section “to get a 4” and sections “Binning”, “Binning
+__DO NOT ANSWER__: Q29 in section “to get a 4” and sections “Binning”, “Binning
 evaluation” and “Phylogenetic placement”
-To get a 4:
+
+#To get a 4:
 
 **Reads quality control**
 1. What is the structure of a FASTQ file? How is the quality of the data stored in
@@ -136,18 +137,27 @@ Answer: I compared the annotation to the reference genome (as can be seen in my 
 22. What available variants of Blast+ are out there and what type of
 query/database do they use?
 
-Answer: 
+Answer: The most common variants are BLASTn and BLASTp which are used for comparing nucleotide sequences to nucleotide sequences and proteins to proteins respectively. BLASTx translates nucleotide sequences into amino acid sequences in order to compare them to proteins while tBLASTn does the opposite, translates proteins into nucleotide sequences and compare them to nucleotide sequences. Lastly, tBLASTx translates both the nucleotide query sequence and the nucleotide sequence in the database to amino acid sequences and then compares them.
+
+| BLAST variant | Query type   | Database type |
+|---------------|--------------|---------------|
+| BLASTn        | Nucleotide   | Nucleotide    |
+| BLASTp        | Protein      | Protein       |
+| BLASTx        | Nucleotide   | Protein       |
+| tBLASTn       | Protein      | Nucleotide    |
+| tBLASTx       | Nucleotide   | Nucleotide    |
+
 
 23. How relevant is the output format that you choose?
 
-Answer: 
+Answer: The choice of output format is crucial for how the data is going to be used. In my analysis I used BLASTn with a the tabular output format to get a compatible file with ACT. If I would have liked to review the file my self I would have chosen the output format to be a txt file, it all depends on the intended use case.  
 
 **Mapping**
 25. What are SAM files and what information can we find in them? How are BAM
 files different from SAM files and why do we always want to have BAM
 instead of SAM files?
 
-Answer: 
+Answer: Sequence Alignment Map (SAM) is a text based file format which contains a header and an alignment section. SAM files are not space efficient since they are text based and are therefor converted to Binary Alignment Map (BAM) files instead, which as the name suggest compresses the text to a binary representation. Thus, SAM files should be compressed to BAM files in order to make the files more manageable. 
 
 26. What percentage of your reads map back to your contigs? Why do you think
 that is?
@@ -189,7 +199,7 @@ DESeq do it?
 
 Answer: 
 
-To get a 5:
+# To get a 5:
 **Reads quality control**
 1. How is the quality of your data?
 
