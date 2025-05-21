@@ -55,25 +55,42 @@ The SPAdes preprocessing step include information about read correction, it also
 
 7. How many contigs do you expect? How many do you obtain?
 
-Answer: If the genome was assembled perfectly it would produce a copy of the refernce genome which has 7 contigs (1 chromosome and 6 plasmids). The PacBio assembly resulted in 9 contigs (8 according to Canu but QUAST and other softwares treat the bubble as a contig since I did not remove it so that is why I answer 9 here). The Illumina and Nanopore assembly produced 16 contigs (45 scaffolds in total)
+Answer: If the genome was assembled perfectly it would produce a copy of the refernce genome which has 7 contigs (1 chromosome and 6 plasmids). The PacBio assembly resulted in 9 contigs (8 according to Canu but QUAST and other softwares treat the bubble as a contig since I did not remove it so that is why I answer 9 here). The Illumina and Nanopore assembly produced 16 contigs (45 scaffolds in total).
 
 8. What are “contigs”, “unitigs” and “scaffolds”?
 
-Answer: 
+Answer:
+* Contig - A set of DNA sequences which overlap to produce a contiguous sequence of genomic region.
+* Unitig - A sequence without branches in assembly graph, thus the assembler is certain of how to assemble this sequence
+* Scaffold - A sequence of ordered contigs separted by gaps (marked with N)
 
 9. Do you expect the same result between different assemblers, for the same
 data?
 
-Answer:
+Answer: In a perfect scenario that would be the case but since different assemblers use different assembly algorithms and preprocessing steps they will likely not produce identical assemblies even though they use the exact same data.
  
 10. What does it mean that coverage of a genome is 98% at depth of 40X?
 
-Answer: 
+Answer: 98% coverage means that the reads cover 98% of the reference genome and depth 40X means that the each nucleotide, on average, is present in 40 reads.
 
 11. Would you expect to see other letters than A, T, G, C in the DNA sequence of
 an assembly? If so, what would they mean?
 
-Answer: 
+Answer: When there ambiguity in regarding nucleotides in the assembly the  is also the IUPAC Ambiguity Codes for Nucleotide Degeneracy which I have summarized in the table below.
+
+| Letter   | Meaning        |
+-----------------------------
+| R        | A or G         |
+| Y        | C or T         |
+| B        | not A          |
+| D        | not C          |
+| K        | G or T         |
+| M        | A or C         |
+| H        | not G          |
+| V        | not T          |
+| S        | G or C         |
+| W        | A or T         |
+| N        | any nucleotide |
 
 **Assembly evaluation**
 12. What are the measures that we can use to summarize the quality of an
