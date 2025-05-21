@@ -76,53 +76,61 @@ Answer: 98% coverage means that the reads cover 98% of the reference genome and 
 11. Would you expect to see other letters than A, T, G, C in the DNA sequence of
 an assembly? If so, what would they mean?
 
-Answer: When there ambiguity in regarding nucleotides in the assembly the  is also the IUPAC Ambiguity Codes for Nucleotide Degeneracy which I have summarized in the table below.
+Answer: When there is ambiguity regarding nucleotides in the assembly the IUPAC Ambiguity Codes for Nucleotide Degeneracy is used. The table below contain the letters and meaning behind them.
 
-| Letter   | Meaning        |
------------------------------
-| R        | A or G         |
-| Y        | C or T         |
-| B        | not A          |
-| D        | not C          |
-| K        | G or T         |
-| M        | A or C         |
-| H        | not G          |
-| V        | not T          |
-| S        | G or C         |
-| W        | A or T         |
-| N        | any nucleotide |
+| Letter | Meaning        |
+|--------|----------------|
+| R      | A or G         |
+| Y      | C or T         |
+| B      | not A          |
+| D      | not C          |
+| K      | G or T         |
+| M      | A or C         |
+| H      | not G          |
+| V      | not T          |
+| S      | G or C         |
+| W      | A or T         |
+| N      | any nucleotide |
+
 
 **Assembly evaluation**
 12. What are the measures that we can use to summarize the quality of an
 assembly? Name and explain at least three.
 
-Answer: 
+Answer:
+* Total assembly size - The size of the assembly provides important information since we often have a reasonable size estimate (reference genome of the species or of close relative) of the genome we are assembling. I this were to diverge from that estimate by a large amount we would know that something has gone wrong (e.g. low quality reads or too few reads)
+* Number of contigs - If we have a reference genome we want to have one contig per chromosome/plasmid, that is often not the case but if the number if significantly higher than that then we know that we have a lot of fragmentation and likely a low quality assembly.
+* Size of largest contig - This measure is useful 
+* N50 - Length (bp) of the lowest number of contigs covering half of the total length of the assembly
+* L50 - Lowest number of contigs that cover half of the total length of the assembly
+
 
 13. How does your assembly compare with the reference assembly? What could
 have caused the differences?
 
-Answer: 
+Answer: Both assemblies have a larger number of contigs than the reference assembly. This was not surprising since the article used a far more elaborate methods to produce this assembly. They also have a smaller total length than the reference.
 
 14. Do you think your assembly is better/worse than the public one?
-Answer: 
+
+Answer: I think that both of my assemblies are worse than the refernece since the assembly methods were simpler. Had I polished the PacBio assembly using Illumina reads and then used the Illumina and Nanopore assembly for gap-closing I might have gotten a similar result.
 
 **Annotation**
 18. What is the difference between structural and functional annotation?
 
-Answer: 
+Answer: Structural annotation is identifies genomic elements such as genes and regulatory elements which the functional annotation then aims to determine the function of each structural element.
 
 19. What types of features are detected by the software? Would you trust the
 prediction of some features over others and why?
 
-Answer: 
+Answer: It detects coding DNA sequences (CDSs), tRNAs rRNAs and tmRNA. My general answer is that I would trust features more if they are highly conserved in the genome such as the RNAs. CDSs labeled as "hypothetical protein", which are proteins that without known function, are the ones I you trust the least since there is nothing to compare them against.
 
 20. Why is it more difficult to do the functional annotation in eukaryotic genomes?
 
-Answer: 
+Answer: It is more difficult since eukaryotic genomes are much more complex compared to prokaryotic genomes. E.g. introns which means that it is not as simple as identifying the beginning and end of a gene and then look at homologous sequence to search for its function. Instead the gene sequence has to be examined for splice sites to identify introns which can then be excluded. It is also possible that the gene can be spliced in different ways to produce different proteins which also add complexity. This was just one example but it clearly shows the increasing difficult of annotating eukaryotic genomes.
 
 21. How can you evaluate the quality of the obtained functional annotation?
 
-Answer: 
+Answer: I compared the annotation to the reference genome (as can be seen in my notebook), the results were not exactly the same but I deemed them similar enough to proceed with it.
 
 **Homology search**
 22. What available variants of Blast+ are out there and what type of
