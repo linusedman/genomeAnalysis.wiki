@@ -162,7 +162,7 @@ Answer: Sequence Alignment Map (SAM) is a text based file format which contains 
 26. What percentage of your reads map back to your contigs? Why do you think
 that is?
 
-Answer: As can be seen from the results is my notebook (Table )
+Answer: As can be seen from the results is my notebook (Table 5 and 6) the percentage of mapped reads are above 98% for all samples which is good. My theory for why not all reads could be mapped are that some genes might have been fragmented in or are missing from the assembly, there could also be some contamination in the RNA-seq reads which would affect this metric.
 
 27. What do you interpret from your read coverage differences across the
 genome?
