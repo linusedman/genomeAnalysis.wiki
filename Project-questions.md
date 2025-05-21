@@ -50,11 +50,12 @@ The SPAdes log did not include these stats.
 
 6. What intermediate steps generate informative output about the assembly?
 
-Answer: 
+Answer: For Canu the preprocessing steps generate outputs regarding the corrected reads, trimmed reads and unassembled reads. The ... step include information about ...
+The SPAdes preprocessing step include information about read correction, it also include information about the graph generation with k-mere sizes 21, 33 and 55.
 
 7. How many contigs do you expect? How many do you obtain?
 
-Answer: 
+Answer: If the genome was assembled perfectly it would produce a copy of the refernce genome which has 7 contigs (1 chromosome and 6 plasmids). The PacBio assembly resulted in 9 contigs (8 according to Canu but QUAST and other softwares treat the bubble as a contig since I did not remove it so that is why I answer 9 here). The Illumina and Nanopore assembly produced 16 contigs (45 scaffolds in total)
 
 8. What are “contigs”, “unitigs” and “scaffolds”?
 
