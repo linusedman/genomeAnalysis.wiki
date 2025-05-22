@@ -83,9 +83,9 @@ From the results shown in Figure 1 it is clear that there is a good match betwee
 Similaly to the Illumina DNA reads the Illumina RNA reads were first quality controlled using FastQC then trimmed and quality controlled once more after trimming. The quality before trimming was over all good with sequences in the range 50-100 bp, although there were some potetial problematic stats highlithed in the report. Namely the Sequence Duplication Levels and Overrepresented sequences, which would be indicative of issues (e.g. PCR amplification bias and adaptor contamination) if these were DNA-seq results. In this case we are evaluating RNA-seq data so this is likely the result of some genes being highly expressed, rRNA contamination and some adaptor remaining (which is shown in the report to be the case). After trimming the quality of the reads was not notably improved and the only major difference was a reduced number of sequences and shorter sequences. Thus, I chose to proceed with the original data since it was comprised of more and longer sequences.
 
 # RNA-seq reads alignment & Post-mapping analyses
-The alignment of the RNA-seq reads to the assembly was done using BWA and then to convert the SAM files to BAM files, sort and index them, I used SAMtools. This was done for each replicate for both BH and serum samples. The results of the mapping can be viewed in Table 5 and a summary can be found in Table 6, SAMtools flagstat was used to view the results from the BAM files.
+The alignment of the RNA-seq reads to the assembly was done using BWA and then to convert the SAM files to BAM files, sort and index them, I used SAMtools. This was done for each replicate for both BHI and serum samples. The results of the mapping can be viewed in Table 5 and a summary can be found in Table 6, SAMtools flagstat was used to view the results from the BAM files.
 
-Table 5: The results of the RNA-seq mapping to the PacBio assembly for each replicate. Serum: ERR1797969, ERR1797970 & ERR1797971. BH: ERR1797972, ERR1797973 & ERR1797974.
+Table 5: The results of the RNA-seq mapping to the PacBio assembly for each replicate. Serum: ERR1797969, ERR1797970 & ERR1797971. BHI: ERR1797972, ERR1797973 & ERR1797974.
 | Replicate      | Total Reads | Primary Alignments | Secondary Alignments | Supplementary Alignments | Duplicates | Primary Duplicates | Mapped Reads | Primary Mapped Reads | Paired Reads | Read1     | Read2     | Properly Paired | Both Mates Mapped | Singletons | Mate Mapped to Different Chr | Mate to Different Chr (MAPQ ≥ 5) |
 |----------------|-------------|---------------------|------------------------|---------------------------|------------|---------------------|---------------|-----------------------|---------------|------------|------------|------------------|----------------------|-------------|------------------------------|------------------------------|
 | ERR1797969     | 26172327    | 26141126            | 0                      | 31201                     | 0          | 0                   | 25715181      | 25683980              | 26141126      | 13070563   | 13070563   | 25110412         | 25682296              | 1684        | 5534                         | 2364                         |
@@ -95,8 +95,8 @@ Table 5: The results of the RNA-seq mapping to the PacBio assembly for each repl
 | ERR1797973     | 27418669    | 27395308            | 0                      | 23361                     | 0          | 0                   | 27048913      | 27025552              | 27395308      | 13697654   | 13697654   | 26524664         | 27024298              | 1254        | 2480                         | 1328                         |
 | ERR1797974     | 24849671    | 24827942            | 0                      | 21729                     | 0          | 0                   | 24510715      | 24488986              | 24827942      | 12413971   | 12413971   | 24038102         | 24487890              | 1096        | 2116                         | 1051                         |
 
-Table 6: Summary table of the results for BH and serum samples.
-| Metric                       | Serum (avg)    | BH (avg)       |
+Table 6: Summary table of the results for BHI and serum samples.
+| Metric                       | Serum (avg)    | BHI (avg)       |
 |------------------------------|----------------|----------------|
 | Mapping Rate                 | 98.3%          | 98.6%          |
 | Properly Paired              | 96.2%          | 96.8%          |
@@ -105,7 +105,7 @@ Table 6: Summary table of the results for BH and serum samples.
 | Inter-chromosomal Mates      | 6,211          | 2,337          |
 | Duplicates                   | 0              | 0              |
 
-From the results in Tables 5 and 6 we can observe that all samples show a high read mapping level (>98%) which indicates that the quality of the RNA-seq data was high and preprocessed properly, as well as the fact that the PacBio assembly was highly accurate. All samples also show a high rate of properly paired reads (>96%) which further supports the high quality level of RNA-seq data. However, regarding the levels of supplementary aligned reads, singletons and reads with inter-chromosomal mates we can observe a difference between serum and BH samples. This could result from challenges with library preparations of the serum samples. Over all the levels are quite low and the reads with inter-chromosomal mates is likely caused, at least to some extent, by inaccuracies in the assembly. The number of duplicates is 0 for all samples which is the case since I did not specify the script to count duplicates. In conclusion, the read mapping was successful, of high quality and thus, suitable for use in the differential expression analysis.
+From the results in Tables 5 and 6 we can observe that all samples show a high read mapping level (>98%) which indicates that the quality of the RNA-seq data was high and preprocessed properly, as well as the fact that the PacBio assembly was highly accurate. All samples also show a high rate of properly paired reads (>96%) which further supports the high quality level of RNA-seq data. However, regarding the levels of supplementary aligned reads, singletons and reads with inter-chromosomal mates we can observe a difference between serum and BHI samples. This could result from challenges with library preparations of the serum samples. Over all the levels are quite low and the reads with inter-chromosomal mates is likely caused, at least to some extent, by inaccuracies in the assembly. The number of duplicates is 0 for all samples which is the case since I did not specify the script to count duplicates. In conclusion, the read mapping was successful, of high quality and thus, suitable for use in the differential expression analysis.
 
 # Differential expression analysis
 The first step of the differential expression analysis was read counting, this was done using HTSeq. After this was done the count files were downloaded from UPPMAX to my own computer on which I used the R libary DESeq2 to perform the differential expression analysis. This analysis produced several plots, a PCA plot, showing the different samples in the first two principal components, is found in Figure 2, a volcano plot highlighting the five most up/down regulated genes is found in Figure 3 and a heatmap showing the ten most up/down regulated genes can be found in Figure 4.
@@ -118,7 +118,7 @@ From the results shown in Figure 2 it is clear that the samples for each conditi
 
 ![volcano_plot_final](https://github.com/user-attachments/assets/2fd67d96-b6a6-4bd4-9ecf-75d33a4e3075)
 
-Figure 3: This is a volcano plot of the differential expression between serum and BH with the fold change in log2 scale on the x-axis and the adjusted p-value (q-value) in -log10 scale on the y-axis and the 5 most up/down regulated genes labeled with gene names.
+Figure 3: This is a volcano plot of the differential expression between serum and BHI with the fold change in log2 scale on the x-axis and the adjusted p-value (q-value) in -log10 scale on the y-axis and the 5 most up/down regulated genes labeled with gene names.
 
 ![heatmap_top20_log2FC_genes_final](https://github.com/user-attachments/assets/c2817b08-9ece-4104-a314-8c8a7df125fa)
 
@@ -137,9 +137,9 @@ Where:
 * $$\ \sigma \$$ = standard deviation of transformed gene count across all replicates  
 
 
-From the volcano plot in Figure 3 and the heatmap in Figure 4 we can observe that there is a large difference between the the serum and BH samples regarding gene expression. The genes identified here are similar to the ones identified in Zhang et al. (2017), the results from my analysis is summarized in Table 7 and a summary of the results form Zhang et al. (2017) can be found in Table 8.
+From the volcano plot in Figure 3 and the heatmap in Figure 4 we can observe that there is a large difference between the the serum and BHI samples regarding gene expression. The genes identified here are similar to the ones identified in Zhang et al. (2017), the results from my analysis is summarized in Table 7 and a summary of the results form Zhang et al. (2017) can be found in Table 8.
 
-Table 7: 10 most up/down regulated genes in serum compared to BH in this analysis
+Table 7: 10 most up/down regulated genes in serum compared to BHI in this analysis
 | Gene Name | Fold Change | Product                                                             |
 |-----------|-------------|----------------------------------------------------------------------|
 | purS      | 657.275200  | Phosphoribosylformylglycinamidine synthase subunit PurS             |
@@ -164,7 +164,7 @@ Table 7: 10 most up/down regulated genes in serum compared to BH in this analysi
 | lacC_1    | 0.015433    | Tagatose-6-phosphate kinase                                         |
 
 
-Table 8: 10 most up/down regulated genes in serum compared to BH from Zhang et al. (2017) (with two predicted RNAs removed)
+Table 8: 10 most up/down regulated genes in serum compared to BHI from Zhang et al. (2017) (with two predicted RNAs removed)
 | Gene Name | Fold Change | Product                                                    |
 |-----------|-------------|------------------------------------------------------------|
 | purL      | 422.56      | Phosphoribosylformylglycinamidine synthase 2               |
@@ -191,7 +191,7 @@ Table 8: 10 most up/down regulated genes in serum compared to BH from Zhang et a
 The results in Tables 7 and 8 clearly show that the most up regulated genes identified in this analysis were similar to the ones identified in Zhang et al. (2017), namely proteins related to nucleotide biosynthesis. The most down regulated genes are either related to fatty acid synthesis or related to metabolism of fructose, lactose or galactose which is similar to the results form Zhang et al. (2017). This is likely caused by the lack of any non-glucose sugars in the serum and the fatty acid synthesis could be down regulated in order to conserve energy.
 
 # Summay & conclusions
-In this analysis I have used DNA-seq data to produce both a long-read assembly using PacBio reads and a long- and short-read assembly using both Illumina and Nanopore reads. These assemblies were then evaluated and the PacBio assembly was chosen for further analyses. The assembly was then annotated and then the synteny, in comparison to the reference genome, was evaluated. Then the analysis moved on to the RNA-seq data which used for read mapping and then read counting. When this was completed the differential expression analysis could be completed and the most up/down regulated genes in serum compared to BH could be identified the analysis was thus complete.
+In this analysis I have used DNA-seq data to produce both a long-read assembly using PacBio reads and a long- and short-read assembly using both Illumina and Nanopore reads. These assemblies were then evaluated and the PacBio assembly was chosen for further analyses. The assembly was then annotated and then the synteny, in comparison to the reference genome, was evaluated. Then the analysis moved on to the RNA-seq data which used for read mapping and then read counting. When this was completed the differential expression analysis could be completed and the most up/down regulated genes in serum compared to BHI could be identified the analysis was thus complete.
 
 These genes were the same or similar genes to the ones identified in Zhang et al. (2017) which I would consider to be a success since the pipeline used in my analysis was not the same as the one used in Zhang et al. (2017). The quality of the PacBio assembly was not up to the same standard as the final assembly from Zhang et al. (2017) which used a much more elaborate method. However, this difference was small enough to still produce similar results which allowed me to reach similar conclusions as Zhang et al. (2017).
 
