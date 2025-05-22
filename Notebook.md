@@ -110,17 +110,17 @@ From the results in Tables 5 and 6 we can observe that all samples show a high r
 # Differential expression analysis
 The first step of the differential expression analysis was read counting, this was done using HTSeq. After this was done the count files were downloaded from UPPMAX to my own computer on which I used the R libary DESeq2 to perform the differential expression analysis. This analysis produced several plots, a PCA plot, showing the different samples in the first two principal components, is found in Figure 2, a volcano plot highlighting the five most up/down regulated genes is found in Figure 3 and a heatmap showing the ten most up/down regulated genes can be found in Figure 4.
 
-![pca_plot_final](https://github.com/user-attachments/assets/2eb0f790-ac36-4e3b-9838-cc4e26182e0b)
+![pca_plot_final](https://github.com/user-attachments/assets/2a3b2909-4e7b-4c55-a2d1-aab9f7e02940)
 
 Figure 2: This figure shows a PCA plot of the gene expression of the different samples of the two most prominent principal components. The first principal component comprises 99% of the variance, meaning it dominates and by itself determines the clustering of the samples which can be seen in Figure 4. The count data was transformed using Variance Stabilizing Transformation (VST) to enhance the visualization. 
 
 From the results shown in Figure 2 it is clear that the samples for each condition cluster together since we only take the first principal component into consideration because of its 99% contribution to the variance. This shows us that there is a substantial difference between the gene expression of the two different conditions. 
 
-![volcano_plot_final](https://github.com/user-attachments/assets/2fd67d96-b6a6-4bd4-9ecf-75d33a4e3075)
+![volcano_plot_final](https://github.com/user-attachments/assets/ef6d19c9-fd05-4dd9-99fc-5e2a747b1023)
 
 Figure 3: This is a volcano plot of the differential expression between serum and BHI with the fold change in log2 scale on the x-axis and the adjusted p-value (q-value) in -log10 scale on the y-axis and the 5 most up/down regulated genes labeled with gene names.
 
-![heatmap_top20_log2FC_genes_final](https://github.com/user-attachments/assets/c2817b08-9ece-4104-a314-8c8a7df125fa)
+![heatmap_top20_log2FC_genes_final](https://github.com/user-attachments/assets/e7284a96-20b4-41d0-9486-5031b308d655)
 
 Figure 4: Heatmap showing the 10 most up/down regulated genes for each sample with the color representing Z-score. The count data was transformed using VST to enhance the visualization before calculating the Z-scores. 
 
