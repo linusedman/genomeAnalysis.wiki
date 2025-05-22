@@ -197,12 +197,10 @@ Figure ...: Shows the scaled density function for each replicate.
 counts per gene)? Are most genes expressed? How many counts would
 indicate that a gene is expressed?
 
-Answer: Of 3119 genes, 2733 are expressed (sum of replicate counts > 18) which is 88% of all genes, the distribution is shown in Figure ... . The limit of > 18 for the sum of replicate count was chosen after considering the lecture slides which stated that > 6 was a common threshold and since we have three replicate per sample I chose 3 × 6 = 18.
+Answer: Of 3119 genes, 2795 are expressed (replicate count >= 10 for at least three replicates) which is 90% of all genes, a hostogram of the distribution can be found in Figure ... . The limit of replicate count >= 10 for at least 3 replicates was chosen to remove noise from the analysis.
 
-Figure ...: Histogram showing read count per gene after removing genes with a sum of all replicate counts < 18.
-![histogram_gene_counts_final](https://github.com/user-attachments/assets/52244856-4620-4442-89d0-907e2f40a9a2)
-
-
+Figure ...: Histogram showing read count per gene after removing genes with a replicate count >= 10 for at least three replicates.
+![histogram_gene_counts_final](https://github.com/user-attachments/assets/63d105b2-a3b0-45a9-871d-3de7e6e7499c)
 
 **Expression analyses**
 
@@ -217,7 +215,7 @@ Answer: The clustering can be viewed in Figures ... in my notebook. When looking
 
 33. How did you sort your differential expression results? Why?
 
-Answer: I sorted my differential expression results on fold change and then chose to highlight the 10 most up/down regulated genes in Table ... and Figure ... and a smaller selection for the volcano plot in Figure ... in my notebook.
+Answer: I sorted my differential expression results on fold change and then chose to highlight the 10 most up/down regulated genes in Table ... and Figure ... and a smaller selection for the volcano plot in Figure ... in my notebook. I chose to sort on fold change since this is the metric I am most interested since my goal was to identify differentially expressed genes.
 
 34. Do you need a normalization step? What would you normalize against? Does
 DESeq do it?
@@ -233,30 +231,35 @@ Answer: It is necessary to include a normalization step when performing a differ
 
 1. How is the quality of your data?
 
-Answer: 
+Answer: The quality of my data has been discussed in sections ... (DNA) and ... (RNA) of my notebook.
 
 2. How important is read preprocessing for downstream analyses and why?
 
-Answer: 
+Answer: Read preprocessingIt is essential for downstream analyses. Without it we would not know anything about the quality of the data which or if it needs to be trimmed in order to remove adaptors and low quality bases/sequences. If we proceed with low quality data we will not be able to produce any trustworthy results in any downstream analysis steps. Thus, it is crucial to preprocess data before proceeding with using it. 
 
 3. What can generate the “fails” in FastQC that you observe in your data? Can
 these cause any problems during subsequent analyses?
 
-Answer: 
+Answer: As I mentioned in my notebook section ... the RNA-seq data generated some fails regarding the Sequence Duplication Levels and Overrepresented sequences. This is likely just the result of sequencing RNA, since genes are expressed multiple times we expect multiple copies of the same RNA molecules. Thus, I would not consider these "failed" tests to have a substantial negative effect on downstream analysis steps.
 
 **Reads preprocessing**
 
 4. How many reads have been discarded after trimming?
 
-Answer: 
+Answer: The number of reads for each sample for both DNA-seq data and RNA-seq data can be found in Tables ... and ... respectively.
+
+Table ...: Number of reads before and after trimming for the DNA-seq data
+
+
+Table ...: Number of reads before and after trimming for the RNA-seq data
 
 5. How can this affect your future analyses and results?
 
-Answer: 
+Answer: The lower number of reads can have a negative effect since there are less sequences to assemble which lead to reduced coverage depth and could also reduce the total coverage.
 
 6. How is the quality of your data after trimming?
 
-Answer: 
+Answer: As discussed in sections ... and ... of my notebook the quality for both the DNA-seq and RNA-seq data did not improve in a significant manner. Hence, I chose to use the un-trimmed reads in both cases for downstream analyses. 
 
 7. What quality threshold did you choose for the leading/trailing/slidingwindow
 parameters, and why?
