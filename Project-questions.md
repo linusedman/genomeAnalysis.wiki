@@ -175,10 +175,11 @@ Answer: My interpretation is that that the
 
 28. Do you see big differences between replicates?
 
-Answer: Comparing the replicates there are only ...
+Answer: Comparing the replicates there are only minor differences 
 
 ![image](https://github.com/user-attachments/assets/a2b72a82-39eb-4980-ad01-7b59c88e454f)
 
+![image](https://github.com/user-attachments/assets/619bb0e9-a41f-4c93-b53d-83e6f5c98511)
 
 **Read counting**
 
