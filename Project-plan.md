@@ -79,15 +79,15 @@ Day | Time | Process | Status | Data type | Software | Estimated time
 22/4 | 3.5 min | Structural and functional annotation | Completed | Highest quality assembly (FASTA) | Prokka | < 5 min (1 core) / file
 25/4 |  10 s | Synteny comparison | Completed | Highest quality assembly (FASTA), _E. faecium_ genome (FASTA) | MUMmerplot & ACT | < 5 min (1 core) / ?
 25/4 | 10 min | Reads quality control | Completed | Illumina RNA-seq (FASTQ) | FastQC | ~ 10 min / file
-25/4 | - | Reads preprocessing | - | Illumina paired-end reads (FASTQ) | Trimmomatic | ~ 50 min / file
-25/4 | - | Reads quality control post-trimming | - | Illumina paired-end reads (FASTQ) | FastQC | ~ 10 min / file
+25/4 | 50 min | Reads preprocessing | - | Illumina paired-end reads (FASTQ) | Trimmomatic | ~ 50 min / file
+25/4 | 10 min | Reads quality control post-trimming | - | Illumina paired-end reads (FASTQ) | FastQC | ~ 10 min / file
 28/4 | 30 min | Alignment | Completed | Illumina paired-end reads (FASTQ), Final assembly (FASTA) | BWA | ~ 30 min (1 core)
-28/4 |  1 min | Post-mapping analyses | Completed | Alignment (BAM) | SAMtools | ?
+28/4 |  - | Post-mapping analyses | Completed | Alignment (BAM) | SAMtools | ?
 2/5 | 2 h | Differential expression - read counting | Completed | Illumina paired-end reads (FASTQ), Post-mapped alignment (BAM) | Htseq | ~ 2-7 h (1 core)
 9/5 | - | Differential expression - gene identification | Completed | Read counts(CSV) | DESeq2 | ?
-15/5-23/5 |   | Finalising Wiki | Incompleted | - | GitHub | 8 h
-15/5-27/5 |   | Project presentation - making presentation | Incompleted | - | PowerPoint | 8 h
-28/5 |   | Project presentation - presentation | Incompleted | - | - | 10 + 5 min
+15/5-23/5 |   | Finalising Wiki | Incomplete | - | GitHub | 8 h
+15/5-27/5 |   | Project presentation - making presentation | Incomplete | - | PowerPoint | 8 h
+28/5 |   | Project presentation - presentation | Incomplete | - | - | 10 + 5 min
 
 </div></b>
 
