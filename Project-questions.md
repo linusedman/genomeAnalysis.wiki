@@ -61,7 +61,7 @@ Answer: If the genome was assembled perfectly it would produce a copy of the ref
 8. What are “contigs”, “unitigs” and “scaffolds”?
 
 Answer:
-* Contig - A set of DNA sequences which overlap to produce a contiguous sequence of genomic region.
+* Contig - A set of DNA sequences which overlap to produce a contiguous sequence of genomic region
 * Unitig - A sequence without branches in the assembly graph, thus the assembler is certain of how to assemble this sequence
 * Scaffold - A sequence of ordered contigs separted by gaps (marked with N)
 
@@ -79,6 +79,7 @@ an assembly? If so, what would they mean?
 
 Answer: When there is ambiguity regarding nucleotides in the assembly the IUPAC Ambiguity Codes for Nucleotide Degeneracy is used. The table below contain the letters and meaning behind them.
 
+Table ...: 
 | Letter | Meaning        |
 |--------|----------------|
 | R      | A or G         |
@@ -140,8 +141,9 @@ Answer: I compared the annotation to the reference genome (as can be seen in my 
 22. What available variants of Blast+ are out there and what type of
 query/database do they use?
 
-Answer: The most common variants are BLASTn and BLASTp which are used for comparing nucleotide sequences to nucleotide sequences and proteins to proteins respectively. BLASTx translates nucleotide sequences into amino acid sequences in order to compare them to proteins while tBLASTn does the opposite, translates proteins into nucleotide sequences and compare them to nucleotide sequences. Lastly, tBLASTx translates both the nucleotide query sequence and the nucleotide sequence in the database to amino acid sequences and then compares them.
+Answer: The most common variants are BLASTn and BLASTp which are used for comparing nucleotide sequences to nucleotide sequences and proteins to proteins respectively. BLASTx translates nucleotide sequences into amino acid sequences in order to compare them to proteins while tBLASTn does the opposite, translates proteins into nucleotide sequences and compare them to nucleotide sequences. Lastly, tBLASTx translates both the nucleotide query sequence and the nucleotide sequences in the database to amino acid sequences and then compares them.
 
+Table ..: 
 | BLAST variant | Query type   | Database type |
 |---------------|--------------|---------------|
 | BLASTn        | Nucleotide   | Nucleotide    |
@@ -195,27 +197,35 @@ Figure ...: Shows the scaled density function for each replicate.
 counts per gene)? Are most genes expressed? How many counts would
 indicate that a gene is expressed?
 
-Answer: 
+Answer: Of 3119 genes, 2733 are expressed (sum of replicate counts > 18) which is 88% of all genes, the distribution is shown in Figure ... . The limit of > 18 for the sum of replicate count was chosen after considering the lecture slides which stated that > 6 was a common threshold and since we have three replicate per sample I chose 3 × 6 = 18.
+
+Figure ...: Histogram showing read count per gene after removing genes with a sum of all replicate counts < 18.
+![histogram_gene_counts_final](https://github.com/user-attachments/assets/a6b9d88f-3990-489d-8276-960ba2b1d53a)
+
 
 **Expression analyses**
 
 31. If your expression results differ from those in the published article, why could
 it be?
 
-Answer: 
+Answer: This question has been answered in my notebook, see section ... .
 
 32. How do the different samples and replicates cluster together?
 
-Answer: 
+Answer: The clustering can be viewed in Figures ... in my notebook. When looking at a clustering with two clusters we see that the samples are separated into different clusters. This was not surprising since the PCA plot in Figure ..., which shows the separation between the six replicates in principal components 1 (99% of variance) and 2 shows a large separation between the clusters in principal components 1.
 
 33. How did you sort your differential expression results? Why?
 
-Answer: 
+Answer: I sorted my differential expression results on fold change and then chose to highlight the 10 most up/down regulated genes in Table ... and Figure ... and a smaller selection for the volcano plot in Figure ... in my notebook.
 
 34. Do you need a normalization step? What would you normalize against? Does
 DESeq do it?
 
-Answer: 
+Answer: It is necessary to include a normalization step when performing a differential expression analysis since different replicates can differ in library size and coverage depth, the method used by DESeq2 is called median of ratios. The steps are:
+* Calculating the geometric mean of each gene across all replicates
+* Calculating the ratio of its gene counts to the geometric means for each replicate
+* Determining the replicate's size factor as the median of these ratios
+* Normalizing each gene count in the replicate by dividing with the size factor
 
 # To get a 5:
 **Reads quality control**
@@ -273,24 +283,6 @@ Answer:
 
 11. How many genes are annotated as ‘hypothetical protein’? Why is that so?
 How would you tackle that problem?
-
-Answer: 
-
-**Binning evaluation**
-
-12. What is the difference between the estimates of “contamination” and
-“heterogeneity”?
-
-Answer: 
-
-13. Is it useful to have a rough ID of your assembled genome? Why?
-Homology search
-
-Answer: 
-
-14. What is the e-value and the bitscore? How do they relate to your database’s
-size? Do we expect low or high values of e-values and bitscores for the best
-blast matches?
 
 Answer: 
 
