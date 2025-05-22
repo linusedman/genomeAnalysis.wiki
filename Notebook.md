@@ -116,7 +116,7 @@ Figure 2: This figure shows a PCA plot of the gene expression of the different s
 
 From the results shown in Figure 2 it is clear that the samples for each condition cluster together since we only take the first principal component into consideration because of its 99% contribution to the variance. This shows us that there is a substantial difference between the gene expression of the two different conditions. 
 
-![volcano_plot_final](https://github.com/user-attachments/assets/1660dbbf-87e7-4b8b-a891-c0dcb087eeac)
+![volcano_plot_final](https://github.com/user-attachments/assets/2fd67d96-b6a6-4bd4-9ecf-75d33a4e3075)
 
 Figure 3: This is a volcano plot of the differential expression between serum and BH with the fold change in log2 scale on the x-axis and the adjusted P-value (q) in -log10 scale on the y-axis and the 5 most up/down regulated genes labeled with gene names.
 
@@ -132,9 +132,9 @@ $$
 
 Where:
 
-* $$\ X \$$ = gene expression in one sample
-* $$\ \mu \$$ = mean of values for that gene across all samples  
-* $$\ \sigma \$$ = standard deviation for that gene across all samples  
+* $$\ X \$$ = gene count in the replicate
+* $$\ \mu \$$ = mean gene count across all replicates  
+* $$\ \sigma \$$ = standard deviation of gene count across all replicates  
 
 
 From the volcano plot in Figure 3 and the heatmap in Figure 4 we can observe that there is a large difference between the the serum and BH samples regarding gene expression. The genes identified here are similar to the ones identified in Zhang et al. (2017), the results from my analysis is summarized in Table 7 and a summary of the results form Zhang et al. (2017) can be found in Table 8.
