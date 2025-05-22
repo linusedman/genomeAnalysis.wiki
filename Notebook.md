@@ -27,23 +27,23 @@ I used BUSCO to evaluate the completeness of the two assemblies. The assemblies 
 Table 1: BUSCO results for the PacBio assembly.
 | Category                         | Count | Percentage |
 |----------------------------------|-------|------------|
-| Complete BUSCOs (C)              | 398   | 99.0%      |
-| - Complete & Single-Copy (S)     | 394   | 98.0%      |
-| - Complete & Duplicated (D)      | 4     | 1.0%       |
-| Fragmented BUSCOs (F)            | 3     | 0.7%       |
-| Missing BUSCOs (M)               | 1     | 0.3%       |
-| Total BUSCO Groups Searched      | 402   | 100%       |
+| Complete BUSCOs                  | 398   | 99.0%      |
+| - Complete single-sopy           | 394   | 98.0%      |
+| - Complete duplicated            | 4     | 1.0%       |
+| Fragmented BUSCOs                | 3     | 0.7%       |
+| Missing BUSCOs                   | 1     | 0.3%       |
+| Total BUSCO groups searched      | 402   | 100%       |
 
 
 Table 2: BUSCO results for the Illunima and Nanopore assembly
 | Category                         | Count | Percentage |
 |----------------------------------|-------|------------|
-| Complete BUSCOs (C)              | 400   | 99.5%      |
-| - Complete & Single-Copy (S)     | 396   | 98.5%      |
-| - Complete & Duplicated (D)      | 4     | 1.0%       |
-| Fragmented BUSCOs (F)            | 1     | 0.2%       |
-| Missing BUSCOs (M)               | 1     | 0.3%       |
-| Total BUSCO Groups Searched      | 402   | 100%       |
+| Complete BUSCOs                  | 400   | 99.5%      |
+| - Complete single-copy           | 396   | 98.5%      |
+| - Complete duplicated            | 4     | 1.0%       |
+| Fragmented BUSCOs                | 1     | 0.2%       |
+| Missing BUSCOs                   | 1     | 0.3%       |
+| Total BUSCO groups searched      | 402   | 100%       |
 
 From the BUSCO results shown in Tables 1 and 2 there appears only one difference between the two assemblies, namely that there are two BUSCO genes that are fragmented in the PacBio assembly that are complete and single-copy in the Illunima and Nanopore assembly. This small difference could indicate that the Illumina and Nanopore assembly is more complete and cleaner, although this BUSCO run only considers 402 genes which might not be representative of all genes in the _Enterococcus faecium_ E745 genome. Otherwise, the results for both assemblies look promising with there only being one missing gene for both assemblies. The missing gene was _YggT_ which is not present in the _Enterococcus faecium_ E745 reference genome, the reference genome used for this study was [GCA_001750885.1](https://www.ebi.ac.uk/ena/browser/view/GCA_001750885.1) which is the one produced in Zhang et al. (2017).
 
@@ -96,13 +96,13 @@ Table 5: The results of the RNA-seq mapping to the PacBio assembly for each repl
 | ERR1797974     | 24849671    | 24827942            | 0                      | 21729                     | 0          | 0                   | 24510715      | 24488986              | 24827942      | 12413971   | 12413971   | 24038102         | 24487890              | 1096        | 2116                         | 1051                         |
 
 Table 6: Summary table of the results for BHI and serum samples.
-| Metric                       | Serum (avg)    | BHI (avg)       |
+| Metric                       | Serum (avg)    | BHI (avg)      |
 |------------------------------|----------------|----------------|
-| Mapping Rate                 | 98.3%          | 98.6%          |
-| Properly Paired              | 96.2%          | 96.8%          |
-| Supplementary Alignments     | 34,462         | 23,230         |
+| Mapping rate                 | 98.3%          | 98.6%          |
+| Properly paired              | 96.2%          | 96.8%          |
+| Supplementary alignments     | 34,462         | 23,230         |
 | Singletons                   | 1,850          | 1,161          |
-| Inter-chromosomal Mates      | 6,211          | 2,337          |
+| Inter-chromosomal mates      | 6,211          | 2,337          |
 | Duplicates                   | 0              | 0              |
 
 From the results in Tables 5 and 6 we can observe that all samples show a high read mapping level (>98%) which indicates that the quality of the RNA-seq data was high and preprocessed properly, as well as the fact that the PacBio assembly was highly accurate. All samples also show a high rate of properly paired reads (>96%) which further supports the high quality level of RNA-seq data. However, regarding the levels of supplementary aligned reads, singletons and reads with inter-chromosomal mates we can observe a difference between serum and BHI samples. This could result from challenges with library preparations of the serum samples. Over all the levels are quite low and the reads with inter-chromosomal mates is likely caused, at least to some extent, by inaccuracies in the assembly. The number of duplicates is 0 for all samples which is the case since I did not specify the script to count duplicates. In conclusion, the read mapping was successful, of high quality and thus, suitable for use in the differential expression analysis.
@@ -140,8 +140,8 @@ Where:
 From the volcano plot in Figure 3 and the heatmap in Figure 4 we can observe that there is a large difference between the the serum and BHI samples regarding gene expression. The genes identified here are similar to the ones identified in Zhang et al. (2017), the results from my analysis is summarized in Table 7 and a summary of the results form Zhang et al. (2017) can be found in Table 8.
 
 Table 7: 10 most up/down regulated genes in serum compared to BHI in this analysis
-| Gene Name | Fold Change | Product                                                             |
-|-----------|-------------|----------------------------------------------------------------------|
+| Gene name | Fold change | Product                                                             |
+|-----------|-------------|---------------------------------------------------------------------|
 | purS      | 657.275200  | Phosphoribosylformylglycinamidine synthase subunit PurS             |
 | purQ      | 555.861618  | Phosphoribosylformylglycinamidine synthase subunit PurQ             |
 | purC      | 501.711125  | Phosphoribosylaminoimidazole-succinocarboxamide synthase            |
@@ -165,7 +165,7 @@ Table 7: 10 most up/down regulated genes in serum compared to BHI in this analys
 
 
 Table 8: 10 most up/down regulated genes in serum compared to BHI from Zhang et al. (2017) (with two predicted RNAs removed)
-| Gene Name | Fold Change | Product                                                    |
+| Gene name | Fold change | Product                                                    |
 |-----------|-------------|------------------------------------------------------------|
 | purL      | 422.56      | Phosphoribosylformylglycinamidine synthase 2               |
 | purM      | 322.70      | Phosphoribosylformylglycinamidine cyclo-ligase             |
