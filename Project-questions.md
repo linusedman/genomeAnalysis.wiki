@@ -95,6 +95,7 @@ Answer: When there is ambiguity regarding nucleotides in the assembly the IUPAC 
 
 
 **Assembly evaluation**
+
 12. What are the measures that we can use to summarize the quality of an
 assembly? Name and explain at least three.
 
@@ -116,6 +117,7 @@ Answer: Both assemblies have a larger number of contigs than the reference assem
 Answer: I think that both of my assemblies are worse than the refernece since the assembly methods were simpler. Had I polished the PacBio assembly using Illumina reads and then used the Illumina and Nanopore assembly for gap-closing I might have gotten a similar result.
 
 **Annotation**
+
 18. What is the difference between structural and functional annotation?
 
 Answer: Structural annotation is identifies genomic elements such as genes and regulatory elements which the functional annotation then aims to determine the function of each structural element.
@@ -134,6 +136,7 @@ Answer: It is more difficult since eukaryotic genomes are much more complex comp
 Answer: I compared the annotation to the reference genome (as can be seen in my notebook), the results were not exactly the same but I deemed them similar enough to proceed with it. 
 
 **Homology search**
+
 22. What available variants of Blast+ are out there and what type of
 query/database do they use?
 
@@ -153,6 +156,7 @@ Answer: The most common variants are BLASTn and BLASTp which are used for compar
 Answer: The choice of output format is crucial for how the data is going to be used. In my analysis I used BLASTn with a the tabular output format to get a compatible file with ACT. If I would have liked to review the file my self I would have chosen the output format to be a txt file, it all depends on the intended use case.  
 
 **Mapping**
+
 25. What are SAM files and what information can we find in them? How are BAM
 files different from SAM files and why do we always want to have BAM
 instead of SAM files?
@@ -174,6 +178,7 @@ Answer: My interpretation is that that the
 Answer: 
 
 **Read counting**
+
 30. What is the distribution of the counts per gene (plot a histogram of read
 counts per gene)? Are most genes expressed? How many counts would
 indicate that a gene is expressed?
@@ -181,6 +186,7 @@ indicate that a gene is expressed?
 Answer: 
 
 **Expression analyses**
+
 31. If your expression results differ from those in the published article, why could
 it be?
 
@@ -201,6 +207,7 @@ Answer:
 
 # To get a 5:
 **Reads quality control**
+
 1. How is the quality of your data?
 
 Answer: 
@@ -215,6 +222,7 @@ these cause any problems during subsequent analyses?
 Answer: 
 
 **Reads preprocessing**
+
 4. How many reads have been discarded after trimming?
 
 Answer: 
@@ -233,6 +241,7 @@ parameters, and why?
 Answer: 
 
 **Genome and Metagenome Assembly**
+
 8. What are the k-mers? What are the problems and benefits of choosing a
 small or a large k-mer?
 
@@ -244,6 +253,7 @@ assembly. What is this step doing?
 Answer: 
 
 **Annotation**
+
 10. How many features of each kind are detected in your contigs? Do you detect
 the same number of features as the authors? How do they differ?
 
@@ -255,6 +265,7 @@ How would you tackle that problem?
 Answer: 
 
 **Binning evaluation**
+
 12. What is the difference between the estimates of “contamination” and
 “heterogeneity”?
 
@@ -272,6 +283,7 @@ blast matches?
 Answer: 
 
 **Mapping**
+
 15. What can cause mRNA reads not to map properly to genes in the
 chromosome? Do you expect this to differ between prokaryotic and eukaryotic
 projects?
@@ -284,6 +296,7 @@ type of sequencing data you are mapping?
 Answer: 
 
 **Expression analyses**
+
 17. What effect and implications does the p-value selection have on the
 expression results?
 
