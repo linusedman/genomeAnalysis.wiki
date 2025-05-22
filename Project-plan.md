@@ -8,7 +8,6 @@ In this project I aim to perform similar analyses, using raw data from the paper
 
 * Perform a differential expression analysis between rich medium (BHI) and heat-inactivated human serum
 
-* Identify plasmids in the genome assembly
 
 
 ## Samples and datatypes
