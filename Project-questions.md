@@ -175,7 +175,10 @@ Answer: My interpretation is that that the
 
 28. Do you see big differences between replicates?
 
-Answer: 
+Answer: Comparing the replicates there are only ...
+
+![image](https://github.com/user-attachments/assets/a2b72a82-39eb-4980-ad01-7b59c88e454f)
+
 
 **Read counting**
 
