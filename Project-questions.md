@@ -200,7 +200,8 @@ indicate that a gene is expressed?
 Answer: Of 3119 genes, 2733 are expressed (sum of replicate counts > 18) which is 88% of all genes, the distribution is shown in Figure ... . The limit of > 18 for the sum of replicate count was chosen after considering the lecture slides which stated that > 6 was a common threshold and since we have three replicate per sample I chose 3 × 6 = 18.
 
 Figure ...: Histogram showing read count per gene after removing genes with a sum of all replicate counts < 18.
-![histogram_gene_counts_final](https://github.com/user-attachments/assets/a6b9d88f-3990-489d-8276-960ba2b1d53a)
+![histogram_gene_counts_final](https://github.com/user-attachments/assets/52244856-4620-4442-89d0-907e2f40a9a2)
+
 
 
 **Expression analyses**
