@@ -116,11 +116,11 @@ Figure 2: This figure shows a PCA plot of the gene expression of the different s
 
 From the results shown in Figure 2 it is clear that the samples for each condition cluster together since we only take the first principal component into consideration because of its 99% contribution to the variance. This shows us that there is a substantial difference between the gene expression of the two different conditions. 
 
-![volcano_plot_top10_labeled_manual_both](https://github.com/user-attachments/assets/778888c1-c477-4676-85eb-c78d5d8f4335)
+![volcano_plot_final](https://github.com/user-attachments/assets/1660dbbf-87e7-4b8b-a891-c0dcb087eeac)
 
 Figure 3: This is a volcano plot of the differential expression between serum and BH with the fold change in log2 scale on the x-axis and the adjusted P-value (q) in -log10 scale on the y-axis and the 5 most up/down regulated genes labeled with gene names.
 
-![heatmap_top20_log2FC_genes](https://github.com/user-attachments/assets/1fc1d57d-53f2-41dc-b034-d64a0dcec779)
+![heatmap_top20_log2FC_genes_final](https://github.com/user-attachments/assets/c2817b08-9ece-4104-a314-8c8a7df125fa)
 
 Figure 4: Heatmap showing the 10 most up/down regulated genes for each sample with the color representing Z-score.
 
