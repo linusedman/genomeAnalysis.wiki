@@ -41,9 +41,9 @@ Answer: It means to take preprocessed reads (fastq files) and assembling the rea
 5. What information can you get from the plots and reports given by the
 assembler (if you get any)?
 The Canu report include:
-* Number of contigs - 8, total length 3132201 bp
-* Number of bubbles - 1, total length 15016 bp
-* unassembled sequences - 29, total length 153815 bp
+* Number of contigs - 8, total length 3,132,201 bp
+* Number of bubbles - 1, total length 15,016 bp
+* unassembled sequences - 29, total length 153,815 bp
 * N50 - 2,775,133
 * L50 - 1
 
@@ -249,9 +249,27 @@ Answer: As I mentioned in my notebook section ... the RNA-seq data generated som
 Answer: The number of reads for each sample for both DNA-seq data and RNA-seq data can be found in Tables ... and ... respectively.
 
 Table ...: Number of reads before and after trimming for the DNA-seq data
+| Sample                        | Read count before trimming | Read count before trimming (paired) | Read count after trimming (unpaired) |
+|-------------------------------|----------------------------|-------------------------------------|--------------------------------------|
+| E745-1.L500_SZAXPI015146-56_1 | 1,666,667                    | 1,523,347                             | 137,329                               |
+| E745-1.L500_SZAXPI015146-56_2 | 1,666,667                    | 1,523,347                             | 1,427                                 |
 
 
 Table ...: Number of reads before and after trimming for the RNA-seq data
+| Replicate         | Read count before trimming | Read count after trimming (paired) | Read count after trimming (unpaired) |
+|-------------------|----------------------------|------------------------------------|--------------------------------------|
+| ERR1797969_pass_1 | 13,070,563                   | 12,785,407                           | 175,892                               |
+| ERR1797969_pass_2 | 13,070,563                   | 12,785,407                           | 90,165                                |
+| ERR1797970_pass_1 | 14,692,749                   | 14,372,991                           | 199,949                               |
+| ERR1797970_pass_2 | 14,692,749                   | 14,372,991                           | 98,350                                |
+| ERR1797971_pass_1 | 14,038,660                   | 13,728,546                           | 196,447                               |
+| ERR1797971_pass_2 | 14,038,660                   | 13,728,546                           | 92,403                                |
+| ERR1797972_pass_1 | 13,756,876                   | 13,435,065                           | 212,459                               |
+| ERR1797972_pass_2 | 13,756,876                   | 13,435,065                           | 87,884                                |
+| ERR1797973_pass_1 | 13,697,654                   | 13,387,421                           | 202,237                               |
+| ERR1797973_pass_2 | 13,697,654                   | 13,387,421                           | 87,153                                |
+| ERR1797974_pass_1 | 12,413,971                   | 12,113,067                           | 204,852                               |
+| ERR1797974_pass_2 | 12,413,971                   | 12,113,067                           | 76,312                                |
 
 5. How can this affect your future analyses and results?
 
@@ -259,36 +277,43 @@ Answer: The lower number of reads can have a negative effect since there are les
 
 6. How is the quality of your data after trimming?
 
-Answer: As discussed in sections ... and ... of my notebook the quality for both the DNA-seq and RNA-seq data did not improve in a significant manner. Hence, I chose to use the un-trimmed reads in both cases for downstream analyses. 
+Answer: As discussed in sections ... and ... of my notebook the quality for both the DNA-seq and RNA-seq data did not improve in a significant manner. Hence, I chose to use the un-trimmed reads in both cases for the downstream analysis steps. 
 
 7. What quality threshold did you choose for the leading/trailing/slidingwindow
 parameters, and why?
 
-Answer: 
+Answer: The thresholds I chose were:
+* Leading: 3 - removes any leading bases below a Phred score of 3, used to remove low quality bases from the beginning of the sequence
+* Trailing: 3 - removes any trailing bases below a Phred score of 3, used to remove low quality bases from the end of the sequence
+* Slidingwindow: 4:20 - scans the sequence using a window size of 4 and cuts the sequence when the average quality of the sequence drops below 
+a Phred score of 20
+* Minimum length: 36 - removes any sequence with a length below 36 bp
+
+I chose these parameters to remove low quality bases and short sequences which could cause issues during the assembly. At the same time the quality seemed reasonably good before trimming for all sequences (DNA and RNA) so I did not want the trimming to be too aggressive which could remove a high number of sequences which in turn could cause problems during the assembly.
 
 **Genome and Metagenome Assembly**
 
 8. What are the k-mers? What are the problems and benefits of choosing a
 small or a large k-mer?
 
-Answer: 
+Answer: k-mers are the substrings of a sequence of length k which are used assemblers to find overlaps. The choice of k varies like we could see previously SPAdes used k-mers of sizes 21, 33 and 55 and the merged the results to produce the final assembly. Choosing a small value of k increases the chance of finding overlapping sequences and is often used with short-read data. The negative side of short k-mers is that the can easily create overlaps by random chance, especially with repetitive sequences, which more complex graphs that complicates the assembly process. Large k-mers are therefor better at resolving repeats and create simpler graphs which are more easily assembled. They are more sensitive to sequencing errors since longer sequences have to overlap and require hinger coverage in order to ensure longer overlaps.
 
 9. Some assemblers can include a read-correction step before doing the
 assembly. What is this step doing?
 
-Answer: 
+Answer: The idea behind read correction is to identify errors in the reads and correct them before proceeding with the analysis. In my analysis Canu performed this as the first step of the assembly process, Canu uses overlapping reads to correct for sequencing errors.
 
 **Annotation**
 
 10. How many features of each kind are detected in your contigs? Do you detect
 the same number of features as the authors? How do they differ?
 
-Answer: 
+Answer: This is discussed in my notebook section ... with the feature counts in Tables ... and ... .
 
 11. How many genes are annotated as ‘hypothetical protein’? Why is that so?
 How would you tackle that problem?
 
-Answer: 
+Answer: The number of CDSs labeled as hypothetical proteins are 1,368 out of 3,119 CDSs which could indicate the presence of novel proteins or could be caused by fragmentations in the assembly which prevented Prokka from finding homologues sequences to the CDSs. Interestingly here was a one of these hypothetical proteins among the top 10 proteins with larges fold change which also was the case in 
 
 **Mapping**
 
