@@ -171,15 +171,23 @@ Answer: As can be seen from the results is my notebook (Table 5 and 6) the perce
 27. What do you interpret from your read coverage differences across the
 genome?
 
-Answer: My interpretation is that that the  
+Answer: As can be seen in Figure ... the read coverage depth varies across the genome which seems reasonable since gene expression varies. There is coverage depth across almost all bins (1000 bp) of the genome, since we are dealing with a bacterial genome we expect most of it to be expressed to some extent since prokaryotic genomes are mostly composed of coding sequences unlike eukaryotic genomes.
+
+Figure ...: Shows the average coverage depth for each bin in all six replicates (serum: ERR1797969, ERR1797970 and ERR1797971; BH: ERR1797972, ERR1797973 and ERR1797974). 
+![image](https://github.com/user-attachments/assets/bc1ed36d-c979-4357-a7de-764e584576ce)
+
 
 28. Do you see big differences between replicates?
 
-Answer: Comparing the replicates there are only minor differences 
+Answer: Comparing the replicates (see Figures ...-...) we see that there are only minor differences among the different replicates for each sample. This can be clearly seen from the scatter plots with correlations coefficients in Figure ... and the density functions in Figure ... .
 
-![image](https://github.com/user-attachments/assets/a2b72a82-39eb-4980-ad01-7b59c88e454f)
 
-![image](https://github.com/user-attachments/assets/619bb0e9-a41f-4c93-b53d-83e6f5c98511)
+Figure ...: Pairplot showing all six replicates compared to each other with the dots in the scatterplots representing average coverage depth for a bin. It also shows the density function for each replicate on the main diagonal (not scaled as in Figure ...)
+![image](https://github.com/user-attachments/assets/db29ead5-aa54-4a7e-8421-742113c1b716)
+
+
+Figure ...: Shows the scaled density function for each replicate.
+![image](https://github.com/user-attachments/assets/8c0973c8-8b12-4a3d-8c29-8a7cf381e3a7)
 
 **Read counting**
 
