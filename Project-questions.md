@@ -313,7 +313,7 @@ Answer: This is discussed in my notebook section ... with the feature counts in 
 11. How many genes are annotated as ‘hypothetical protein’? Why is that so?
 How would you tackle that problem?
 
-Answer: The number of CDSs labeled as hypothetical proteins are 1,368 out of 3,119 CDSs which could indicate the presence of novel proteins or could be caused by fragmentations in the assembly which prevented Prokka from finding homologues sequences to the CDSs. The reference genome contains 884 hypothetical proteins so it is likely that there is a high amount of novel proteins in the genome or proteins that require other  annotation tools such as eggNOG-mapper which is based on ortholog since . 
+Answer: The number of CDSs labeled as hypothetical proteins are 1,368 out of 3,119 CDSs which could indicate the presence of novel proteins or could be caused by fragmentations in the assembly which prevented Prokka from finding homologues sequences to the CDSs. The reference genome contains 884 hypothetical proteins so it is likely that there is a large amount of novel proteins in the genome or proteins that require other  annotation tools (e.g. eggNOG-mapper which is based on orthology) since Zhang _et al._ (2017) also used Prokka for annotation of the reference assembly. 
 
 **Mapping**
 
