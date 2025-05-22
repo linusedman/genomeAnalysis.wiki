@@ -321,26 +321,26 @@ Answer: The number of CDSs labeled as hypothetical proteins are 1,368 out of 3,1
 chromosome? Do you expect this to differ between prokaryotic and eukaryotic
 projects?
 
-Answer: 
+Answer: Factors that can cause mRNA reads to not map to genes in the chromosome (plasmids??? ...) could be because of misassembled genes, degradation or contamination as well as sequencing errors in the RNA-seq data. When dealing with eukaryotes there is also the issue of splicing which removed introns from the sequence which means that the mRNA is no longer a perfect match of the gene it self. Hence, the process of mapping mRNAs to their corresponding genes is far more difficult in eukaryotes than prokaryotes.
 
 16. Why can there be reads that don’t align to genes? How does that relate to the
 type of sequencing data you are mapping?
 
-Answer: 
+Answer: This depends on whether we are dealing with DNA-seq data or RNA-seq data. If its DNA-seq data then there is only natural that there are reads that map to sequences that are not genes since all of the DNA is not composed of genes (regulatory sequences, UTRs, transposons  etc.). For RNA-seq data the structural annotation might be incomplete with some genes missing that are present in the RNA-seq data or the data has been contaminated which could also be the case for the DNA-seq data.
 
 **Expression analyses**
 
 17. What effect and implications does the p-value selection have on the
 expression results?
 
-Answer: 
+Answer: By choosing a higher p-value as the threshold we decrease the chance of false positive results but at the same time some true positive results might be discarded. Thus, the choice of p-value threshold is a tradeoff between specificity and sensitivity.
 
 18. What is the q-value and how does it differ from the p-value? Which one
 should you use to determine if the result is statistically significant?
 
-Answer: 
+Answer: p-value is the probability of observing a result by random chance which the q-value is the false discovery rate (FDR) adjusted p-value. It is the probability of a significant result being a false positive considering multiple test while p-value only considers one. The q-value is the one I used to determine the significance of the results since it is designed to handle the multiple test while balancing specificity and sensitivity better than the standard p-value is.
 
 19. What would you do to increase the statistical power of your expression
 analysis?
 
-Answer: 
+Answer: The methods I applied to increase the statistical power of my expression analysis was to normalize the gene counts and filer out low count genes before the analysis. If the it was possible I would have liked to have access to more replicates per sample to further increase the statistical power.
