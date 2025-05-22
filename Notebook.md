@@ -110,7 +110,7 @@ From the results in Tables 5 and 6 we can observe that all samples show a high r
 # Differential expression analysis
 The first step of the differential expression analysis was read counting, this was done using HTSeq. After this was done the count files were downloaded from UPPMAX to my own computer on which I used the R libary DESeq2 to perform the differential expression analysis. This analysis produced several plots, a PCA plot showing the clustering of the different samples (first two principal components) is found in Figure 2, a volcano plot highlighting the 5 most up/down regulated genes is found in Figure 3 and a heatmap showing the 10 most up/down regulated genes can be found in Figure 4.
 
-![pca_plot_v2](https://github.com/user-attachments/assets/66e126f2-1439-4545-a37f-2310c76891c9)
+![pca_plot_final](https://github.com/user-attachments/assets/2eb0f790-ac36-4e3b-9838-cc4e26182e0b)
 
 Figure 2: This figure shows a PCA plot of the gene expression of the different samples of the two most prominent principal components. The first principal component comprises 99% of the variance, meaning it dominates and by itself determines the clustering of the samples.
 
