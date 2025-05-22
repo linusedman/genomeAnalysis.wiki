@@ -62,7 +62,7 @@ Answer: If the genome was assembled perfectly it would produce a copy of the ref
 
 Answer:
 * Contig - A set of DNA sequences which overlap to produce a contiguous sequence of genomic region.
-* Unitig - A sequence without branches in assembly graph, thus the assembler is certain of how to assemble this sequence
+* Unitig - A sequence without branches in the assembly graph, thus the assembler is certain of how to assemble this sequence
 * Scaffold - A sequence of ordered contigs separted by gaps (marked with N)
 
 9. Do you expect the same result between different assemblers, for the same
@@ -101,7 +101,7 @@ assembly? Name and explain at least three.
 Answer:
 * Total assembly size - The size of the assembly provides important information since we often have a reasonable size estimate (reference genome of the species or of close relative) of the genome we are assembling. I this were to diverge from that estimate by a large amount we would know that something has gone wrong (e.g. low quality reads or too few reads)
 * Number of contigs - If we have a reference genome we want to have one contig per chromosome/plasmid, that is often not the case but if the number if significantly higher than that then we know that we have a lot of fragmentation and likely a low quality assembly.
-* Size of largest contig - This measure is useful 
+* Size of largest contig - This measure is useful ...
 * N50 - Length (bp) of the lowest number of contigs covering half of the total length of the assembly
 * L50 - Lowest number of contigs that cover half of the total length of the assembly
 
@@ -131,7 +131,7 @@ Answer: It is more difficult since eukaryotic genomes are much more complex comp
 
 21. How can you evaluate the quality of the obtained functional annotation?
 
-Answer: I compared the annotation to the reference genome (as can be seen in my notebook), the results were not exactly the same but I deemed them similar enough to proceed with it.
+Answer: I compared the annotation to the reference genome (as can be seen in my notebook), the results were not exactly the same but I deemed them similar enough to proceed with it. 
 
 **Homology search**
 22. What available variants of Blast+ are out there and what type of
@@ -157,7 +157,7 @@ Answer: The choice of output format is crucial for how the data is going to be u
 files different from SAM files and why do we always want to have BAM
 instead of SAM files?
 
-Answer: Sequence Alignment Map (SAM) is a text based file format which contains a header and an alignment section. SAM files are not space efficient since they are text based and are therefor converted to Binary Alignment Map (BAM) files instead, which as the name suggest compresses the text to a binary representation. Thus, SAM files should be compressed to BAM files in order to make the files more manageable. 
+Answer: Sequence Alignment Map (SAM) is a text based file format which contains a header and a sequence alignment section. SAM files are not space efficient since they are text based and are therefor often converted to Binary Alignment Map (BAM) files instead, which as the name suggest compresses the text to a binary representation. Thus, SAM files should be compressed to BAM files in order to make the files more manageable. 
 
 26. What percentage of your reads map back to your contigs? Why do you think
 that is?
@@ -167,7 +167,7 @@ Answer: As can be seen from the results is my notebook (Table 5 and 6) the perce
 27. What do you interpret from your read coverage differences across the
 genome?
 
-Answer: 
+Answer: My interpretation is that that the  
 
 28. Do you see big differences between replicates?
 
