@@ -108,21 +108,21 @@ Table 6: Summary table of the results for BH and serum samples.
 From the results in Tables 5 and 6 we can observe that all samples show a high read mapping level (>98%) which indicates that the quality of the RNA-seq data was high and preprocessed properly, as well as the fact that the PacBio assembly was highly accurate. All samples also show a high rate of properly paired reads (>96%) which further supports the high quality level of RNA-seq data. However, regarding the levels of supplementary aligned reads, singletons and reads with inter-chromosomal mates we can observe a difference between serum and BH samples. This could result from challenges with library preparations of the serum samples. Over all the levels are quite low and the reads with inter-chromosomal mates is likely caused, at least to some extent, by inaccuracies in the assembly. The number of duplicates is 0 for all samples which is the case since I did not specify the script to count duplicates. In conclusion, the read mapping was successful, of high quality and thus, suitable for use in the differential expression analysis.
 
 # Differential expression analysis
-The first step of the differential expression analysis was read counting, this was done using HTSeq. After this was done the count files were downloaded from UPPMAX to my own computer on which I used the R libary DESeq2 to perform the differential expression analysis. This analysis produced several plots, a PCA plot showing the clustering of the different samples (first two principal components) is found in Figure 2, a volcano plot highlighting the 5 most up/down regulated genes is found in Figure 3 and a heatmap showing the 10 most up/down regulated genes can be found in Figure 4.
+The first step of the differential expression analysis was read counting, this was done using HTSeq. After this was done the count files were downloaded from UPPMAX to my own computer on which I used the R libary DESeq2 to perform the differential expression analysis. This analysis produced several plots, a PCA plot, showing the different samples in the first two principal components, is found in Figure 2, a volcano plot highlighting the five most up/down regulated genes is found in Figure 3 and a heatmap showing the ten most up/down regulated genes can be found in Figure 4.
 
 ![pca_plot_final](https://github.com/user-attachments/assets/2eb0f790-ac36-4e3b-9838-cc4e26182e0b)
 
-Figure 2: This figure shows a PCA plot of the gene expression of the different samples of the two most prominent principal components. The first principal component comprises 99% of the variance, meaning it dominates and by itself determines the clustering of the samples.
+Figure 2: This figure shows a PCA plot of the gene expression of the different samples of the two most prominent principal components. The first principal component comprises 99% of the variance, meaning it dominates and by itself determines the clustering of the samples which can be seen in Figure 4. The count data was transformed using Variance Stabilizing Transformation (VST) to enhance the visualization. 
 
 From the results shown in Figure 2 it is clear that the samples for each condition cluster together since we only take the first principal component into consideration because of its 99% contribution to the variance. This shows us that there is a substantial difference between the gene expression of the two different conditions. 
 
 ![volcano_plot_final](https://github.com/user-attachments/assets/2fd67d96-b6a6-4bd4-9ecf-75d33a4e3075)
 
-Figure 3: This is a volcano plot of the differential expression between serum and BH with the fold change in log2 scale on the x-axis and the adjusted P-value (q) in -log10 scale on the y-axis and the 5 most up/down regulated genes labeled with gene names.
+Figure 3: This is a volcano plot of the differential expression between serum and BH with the fold change in log2 scale on the x-axis and the adjusted p-value (q-value) in -log10 scale on the y-axis and the 5 most up/down regulated genes labeled with gene names.
 
 ![heatmap_top20_log2FC_genes_final](https://github.com/user-attachments/assets/c2817b08-9ece-4104-a314-8c8a7df125fa)
 
-Figure 4: Heatmap showing the 10 most up/down regulated genes for each sample with the color representing Z-score.
+Figure 4: Heatmap showing the 10 most up/down regulated genes for each sample with the color representing Z-score. The count data was transformed using VST to enhance the visualization before calculating the Z-scores. 
 
 Z-score formula:
 
@@ -132,9 +132,9 @@ $$
 
 Where:
 
-* $$\ X \$$ = gene count in the replicate
-* $$\ \mu \$$ = mean gene count across all replicates  
-* $$\ \sigma \$$ = standard deviation of gene count across all replicates  
+* $$\ X \$$ = transformed gene count in the replicate
+* $$\ \mu \$$ = mean transformed gene count across all replicates  
+* $$\ \sigma \$$ = standard deviation of transformed gene count across all replicates  
 
 
 From the volcano plot in Figure 3 and the heatmap in Figure 4 we can observe that there is a large difference between the the serum and BH samples regarding gene expression. The genes identified here are similar to the ones identified in Zhang et al. (2017), the results from my analysis is summarized in Table 7 and a summary of the results form Zhang et al. (2017) can be found in Table 8.
