@@ -140,28 +140,29 @@ Where:
 From the volcano plot in Figure 3 and the heatmap in Figure 4 we can observe that there is a large difference between the the serum and BH samples regarding gene expression. The genes identified here are similar to the ones identified in Zhang et al. (2017), the results from my analysis is summarized in Table 7 and a summary of the results form Zhang et al. (2017) can be found in Table 8.
 
 Table 7: 10 most up/down regulated genes in serum compared to BH in this analysis
-| Gene Name            | Fold Change | Product                                                            |
-|----------------------|-------------|--------------------------------------------------------------------|
-| purS                 | 667.2287441 | Phosphoribosylformylglycinamidine synthase subunit PurS            |
-| purQ                 | 576.6547775 | Phosphoribosylformylglycinamidine synthase subunit PurQ            |
-| purC                 | 512.8526872 | Phosphoribosylaminoimidazole-succinocarboxamide synthase           |
-| purL                 | 486.3444996 | Phosphoribosylformylglycinamidine synthase subunit PurL            |
-| purF                 | 444.8723871 | Amidophosphoribosyltransferase                                     |
-| purM                 | 340.0211409 | Phosphoribosylformylglycinamidine cyclo-ligase                     |
-| purH                 | 320.8155292 | Bifunctional purine biosynthesis protein PurH                      |
-| purD                 | 311.8809024 | Phosphoribosylamine--glycine ligase                                |
-| purN                 | 272.8905353 | Phosphoribosylglycinamide formyltransferase                        |
-| -                    | 215.1410717 | hypothetical protein                                               |
-| accB                 | 0.026777098 | Biotin carboxyl carrier protein of acetyl-CoA carboxylase          |
-| fabF                 | 0.026461308 | 3-oxoacyl-[acyl-carrier-protein] synthase 2                        |
-| fabZ_1               | 0.024578196 | 3-hydroxyacyl-[acyl-carrier-protein] dehydratase FabZ              |
-| glcR                 | 0.023596650 | HTH-type transcriptional repressor GlcR                            |
-| lacS                 | 0.023349567 | Lactose permease                                                   |
-| fabG_1               | 0.022332207 | 3-oxoacyl-[acyl-carrier-protein] reductase FabG                    |
-| fruA_5               | 0.022235784 | PTS system fructose-specific EIIABC component                      |
-| fabD                 | 0.020134316 | Malonyl CoA-acyl carrier protein transacylase                      |
-| acpA                 | 0.019286393 | Acyl carrier protein                                               |
-| lacC_1               | 0.015397366 | Tagatose-6-phosphate kinase                                        |
+| Gene Name | Fold Change | Product                                                             |
+|-----------|-------------|----------------------------------------------------------------------|
+| purS      | 657.275200  | Phosphoribosylformylglycinamidine synthase subunit PurS             |
+| purQ      | 555.861618  | Phosphoribosylformylglycinamidine synthase subunit PurQ             |
+| purC      | 501.711125  | Phosphoribosylaminoimidazole-succinocarboxamide synthase            |
+| purL      | 474.191944  | Phosphoribosylformylglycinamidine synthase subunit PurL             |
+| purF      | 440.158929  | Amidophosphoribosyltransferase                                      |
+| purM      | 336.436242  | Phosphoribosylformylglycinamidine cyclo-ligase                      |
+| purH      | 316.548827  | Bifunctional purine biosynthesis protein PurH                       |
+| purD      | 307.897126  | Phosphoribosylamine--glycine ligase                                 |
+| purN      | 271.014101  | Phosphoribosylglycinamide formyltransferase                         |
+| -         | 215.059314  | hypothetical protein                                                |
+| accB      | 0.026832    | Biotin carboxyl carrier protein of acetyl-CoA carboxylase           |
+| fabF      | 0.026501    | 3-oxoacyl-[acyl-carrier-protein] synthase 2                         |
+| fabZ_1    | 0.024640    | 3-hydroxyacyl-[acyl-carrier-protein] dehydratase FabZ               |
+| glcR      | 0.023639    | HTH-type transcriptional repressor GlcR                             |
+| lacS      | 0.023506    | Lactose permease                                                    |
+| fabG_1    | 0.022358    | 3-oxoacyl-[acyl-carrier-protein] reductase FabG                     |
+| fruA_5    | 0.022259    | PTS system fructose-specific EIIABC component                       |
+| fabD      | 0.020160    | Malonyl CoA-acyl carrier protein transacylase                       |
+| acpA      | 0.019322    | Acyl carrier protein                                                |
+| lacC_1    | 0.015433    | Tagatose-6-phosphate kinase                                         |
+
 
 Table 8: 10 most up/down regulated genes in serum compared to BH from Zhang et al. (2017) (with two predicted RNAs removed)
 | Gene Name | Fold Change | Product                                                    |
