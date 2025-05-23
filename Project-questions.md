@@ -1,8 +1,3 @@
-# Questions for higher grades
-Paper 1, 2, 4:
-__DO NOT ANSWER__: Q29 in section “to get a 4” and sections “Binning”, “Binning
-evaluation” and “Phylogenetic placement”
-
 # To get a 4:
 
 **Reads quality control**
