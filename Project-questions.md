@@ -198,7 +198,7 @@ indicate that a gene is expressed?
 Answer: Of 3119 genes, 2795 are expressed (replicate count >= 10 for at least three replicates) which is 90% of all genes, a histogram of the distribution can be found in Figure 4. The limit of replicate count >= 10 for at least 3 replicates was chosen to remove noise from the analysis.
 
 Figure 4: Histogram showing read count per gene after removing genes with a replicate count >= 10 for at least three replicates.
-![histogram_gene_counts_final](https://github.com/user-attachments/assets/63d105b2-a3b0-45a9-871d-3de7e6e7499c)
+![histogram_gene_counts_final](https://github.com/user-attachments/assets/6eeade44-387c-4b35-9b51-ed0859509aa4)
 
 **Expression analyses**
 
