@@ -51,8 +51,7 @@ The SPAdes log did not include these stats.
 
 6. What intermediate steps generate informative output about the assembly?
 
-Answer: For Canu the preprocessing steps generate outputs regarding the corrected reads, trimmed reads and unassembled reads. The ... step include information about ...
-The SPAdes preprocessing step include information about read correction, it also include information about the graph generation with k-mere sizes 21, 33 and 55.
+Answer: For Canu the preprocessing steps generate outputs regarding the corrected reads, trimmed reads and unassembled reads. It also include information about graph construction. The SPAdes preprocessing step include information about read correction, it also include information about the graph generation with k-mere sizes 21, 33 and 55.
 
 7. How many contigs do you expect? How many do you obtain?
 
@@ -77,9 +76,9 @@ Answer: 98% coverage means that the reads cover 98% of the reference genome and 
 11. Would you expect to see other letters than A, T, G, C in the DNA sequence of
 an assembly? If so, what would they mean?
 
-Answer: When there is ambiguity regarding nucleotides in the assembly the IUPAC Ambiguity Codes for Nucleotide Degeneracy is used. The table below contain the letters and meaning behind them.
+Answer: When there is ambiguity regarding nucleotides in the assembly the IUPAC Ambiguity Codes for Nucleotide Degeneracy is used, Table 1 below contain the letters and meaning behind them.
 
-Table ...: 
+Table 1: This table contains the IUPAC Ambiguity Codes for Nucleotide Degeneracy.
 | Letter | Meaning        |
 |--------|----------------|
 | R      | A or G         |
@@ -101,11 +100,10 @@ Table ...:
 assembly? Name and explain at least three.
 
 Answer:
-* Total assembly size - The size of the assembly provides important information since we often have a reasonable size estimate (reference genome of the species or of close relative) of the genome we are assembling. I this were to diverge from that estimate by a large amount we would know that something has gone wrong (e.g. low quality reads or too few reads)
-* Number of contigs - If we have a reference genome we want to have one contig per chromosome/plasmid, that is often not the case but if the number if significantly higher than that then we know that we have a lot of fragmentation and likely a low quality assembly.
-* Size of largest contig - This measure is useful ...
-* N50 - Length (bp) of the lowest number of contigs covering half of the total length of the assembly
-* L50 - Lowest number of contigs that cover half of the total length of the assembly
+* Total assembly size - The size of the assembly provides important information since we often have a reasonable size estimate (reference genome of the species or of close relative) of the genome we are assembling. If this were to diverge from that estimate by a large amount we would know that something has gone wrong (e.g. low quality reads or too few reads) in the assembly process
+* Number of contigs - If we have a reference genome we ideally want to have one contig per chromosome/plasmid, that is often not the case but if the number if significantly higher than the number of chromosomes and plasmids then we know that we have a fragmented assembly
+* Size of largest contig - This measure is useful to evaluate the quality of the assembly since shows the maximum continuity of the assembly. 
+* L50 - Lowest number of contigs that cover half of the total length of the assembly, a lower number is is better since it indicates a more contiguous assembly.
 
 
 13. How does your assembly compare with the reference assembly? What could
@@ -141,9 +139,9 @@ Answer: I compared the annotation to the reference genome (as can be seen in my 
 22. What available variants of Blast+ are out there and what type of
 query/database do they use?
 
-Answer: The most common variants are BLASTn and BLASTp which are used for comparing nucleotide sequences to nucleotide sequences and proteins to proteins respectively. BLASTx translates nucleotide sequences into amino acid sequences in order to compare them to proteins while tBLASTn does the opposite, translates proteins into nucleotide sequences and compare them to nucleotide sequences. Lastly, tBLASTx translates both the nucleotide query sequence and the nucleotide sequences in the database to amino acid sequences and then compares them.
+Answer: The most common variants are BLASTn and BLASTp which are used for comparing nucleotide sequences to nucleotide sequences and proteins to proteins respectively. BLASTx translates nucleotide sequences into amino acid sequences in order to compare them to proteins while tBLASTn does the opposite, translates proteins into nucleotide sequences and compare them to nucleotide sequences. Lastly, tBLASTx translates both the nucleotide query sequence and the nucleotide sequences in the database to amino acid sequences and then compares them. Table 2 Contains a summary of the BLAST variants.
 
-Table ..: 
+Table 2: Table showing BLAST variants with their corresponding query and database types.
 | BLAST variant | Query type   | Database type |
 |---------------|--------------|---------------|
 | BLASTn        | Nucleotide   | Nucleotide    |
@@ -173,22 +171,22 @@ Answer: As can be seen from the results is my notebook (Table 5 and 6) the perce
 27. What do you interpret from your read coverage differences across the
 genome?
 
-Answer: As can be seen in Figure ... the read coverage depth varies across the genome which seems reasonable since gene expression varies. There is coverage depth across almost all bins (1000 bp) of the genome, since we are dealing with a bacterial genome we expect most of it to be expressed to some extent since prokaryotic genomes are mostly composed of coding sequences unlike eukaryotic genomes.
+Answer: As can be seen in Figure 1 the read coverage depth varies across the genome which seems reasonable since gene expression varies. There is coverage depth across almost all bins (1000 bp) of the genome, since we are dealing with a bacterial genome we expect most of it to be expressed to some extent since prokaryotic genomes are mostly composed of coding sequences unlike eukaryotic genomes.
 
-Figure ...: Shows the average coverage depth for each bin in all six replicates (serum: ERR1797969, ERR1797970 and ERR1797971; BH: ERR1797972, ERR1797973 and ERR1797974). 
+Figure 1: Shows the average coverage depth for each bin in all six replicates (serum: ERR1797969, ERR1797970 and ERR1797971; BH: ERR1797972, ERR1797973 and ERR1797974). 
 ![image](https://github.com/user-attachments/assets/bc1ed36d-c979-4357-a7de-764e584576ce)
 
 
 28. Do you see big differences between replicates?
 
-Answer: Comparing the replicates (see Figures ...-...) we see that there are only minor differences among the different replicates for each sample. This can be clearly seen from the scatter plots with correlations coefficients in Figure ... and the density functions in Figure ... .
+Answer: Comparing the replicates (see Figures 1-3) we see that there are only minor differences among the different replicates for each sample. This can be clearly seen from the scatter plots with correlations coefficients in Figure 2 and the density functions in Figure 3.
 
 
-Figure ...: Pairplot showing all six replicates compared to each other with the dots in the scatterplots representing average coverage depth for a bin. It also shows the density function for each replicate on the main diagonal (not scaled as in Figure ...)
+Figure 2: Pairplot showing all six replicates compared to each other with the dots in the scatterplots representing average coverage depth for a bin. It also shows the density function for each replicate on the main diagonal (not scaled as in Figure 3)
 ![image](https://github.com/user-attachments/assets/db29ead5-aa54-4a7e-8421-742113c1b716)
 
 
-Figure ...: Shows the scaled density function for each replicate.
+Figure 3: Shows the scaled coverage depth density function for each replicate.
 ![image](https://github.com/user-attachments/assets/8c0973c8-8b12-4a3d-8c29-8a7cf381e3a7)
 
 **Read counting**
@@ -197,9 +195,9 @@ Figure ...: Shows the scaled density function for each replicate.
 counts per gene)? Are most genes expressed? How many counts would
 indicate that a gene is expressed?
 
-Answer: Of 3119 genes, 2795 are expressed (replicate count >= 10 for at least three replicates) which is 90% of all genes, a hostogram of the distribution can be found in Figure ... . The limit of replicate count >= 10 for at least 3 replicates was chosen to remove noise from the analysis.
+Answer: Of 3119 genes, 2795 are expressed (replicate count >= 10 for at least three replicates) which is 90% of all genes, a histogram of the distribution can be found in Figure 4. The limit of replicate count >= 10 for at least 3 replicates was chosen to remove noise from the analysis.
 
-Figure ...: Histogram showing read count per gene after removing genes with a replicate count >= 10 for at least three replicates.
+Figure 4: Histogram showing read count per gene after removing genes with a replicate count >= 10 for at least three replicates.
 ![histogram_gene_counts_final](https://github.com/user-attachments/assets/63d105b2-a3b0-45a9-871d-3de7e6e7499c)
 
 **Expression analyses**
@@ -207,15 +205,15 @@ Figure ...: Histogram showing read count per gene after removing genes with a re
 31. If your expression results differ from those in the published article, why could
 it be?
 
-Answer: This question has been answered in my notebook, see section ... .
+Answer: This question has been answered in my notebook, see section [Differential expression analysis](https://github.com/linusedman/genomeAnalysis/wiki/Notebook#differential-expression-analysis).
 
 32. How do the different samples and replicates cluster together?
 
-Answer: The clustering can be viewed in Figures ... in my notebook. When looking at a clustering with two clusters we see that the samples are separated into different clusters. This was not surprising since the PCA plot in Figure ..., which shows the separation between the six replicates in principal components 1 (99% of variance) and 2 shows a large separation between the clusters in principal components 1.
+Answer: The clustering can be viewed in Figures 4 in section [Differential expression analysis](https://github.com/linusedman/genomeAnalysis/wiki/Notebook#differential-expression-analysis) of my notebook. When looking at a hierarchical clustering with two clusters we see that the samples are separated into different clusters. This was not surprising since the PCA plot in Figure 2 (same section), shows a large separation between the clusters in the first principal component (99% variance).
 
 33. How did you sort your differential expression results? Why?
 
-Answer: I sorted my differential expression results on fold change and then chose to highlight the 10 most up/down regulated genes in Table ... and Figure ... and a smaller selection for the volcano plot in Figure ... in my notebook. I chose to sort on fold change since this is the metric I am most interested since my goal was to identify differentially expressed genes.
+Answer: I sorted my differential expression results on fold change and then chose to highlight the 10 most up/down regulated genes in Table 7 and Figure 4 and a smaller selection for the volcano plot in Figure 3 in section [Differential expression analysis](https://github.com/linusedman/genomeAnalysis/wiki/Notebook#differential-expression-analysis). I chose to sort on fold change since this is the metric I am most interested since my goal was to identify differentially expressed genes.
 
 34. Do you need a normalization step? What would you normalize against? Does
 DESeq do it?
@@ -231,7 +229,7 @@ Answer: It is necessary to include a normalization step when performing a differ
 
 1. How is the quality of your data?
 
-Answer: The quality of my data has been discussed in sections ... (DNA) and ... (RNA) of my notebook.
+Answer: The quality of my data has been discussed in sections [DNA-seq data preprocessing](https://github.com/linusedman/genomeAnalysis/wiki/Notebook#dna-seq-data-preprocessing) and [RNA-seq data preprocessing](https://github.com/linusedman/genomeAnalysis/wiki/Notebook#rna-seq-data-preprocessing) of my notebook.
 
 2. How important is read preprocessing for downstream analyses and why?
 
@@ -240,22 +238,22 @@ Answer: Read preprocessingIt is essential for downstream analyses. Without it we
 3. What can generate the “fails” in FastQC that you observe in your data? Can
 these cause any problems during subsequent analyses?
 
-Answer: As I mentioned in my notebook section ... the RNA-seq data generated some fails regarding the Sequence Duplication Levels and Overrepresented sequences. This is likely just the result of sequencing RNA, since genes are expressed multiple times we expect multiple copies of the same RNA molecules. Thus, I would not consider these "failed" tests to have a substantial negative effect on downstream analysis steps.
+Answer: As mentioned in my notebook section in [RNA-seq data preprocessing](https://github.com/linusedman/genomeAnalysis/wiki/Notebook#rna-seq-data-preprocessing), the RNA-seq data generated some fails regarding the Sequence Duplication Levels and Overrepresented sequences. This is likely just the result of sequencing RNA, since genes are expressed multiple times we expect multiple copies of the same RNA molecules. Thus, I would not consider these "failed" tests to have a substantial negative effect on downstream analysis steps.
 
 **Reads preprocessing**
 
 4. How many reads have been discarded after trimming?
 
-Answer: The number of reads for each sample for both DNA-seq data and RNA-seq data can be found in Tables ... and ... respectively.
+Answer: The number of reads for each sample for both DNA-seq data and RNA-seq data can be found in Tables 3 and 4 respectively.
 
-Table ...: Number of reads before and after trimming for the DNA-seq data
+Table 3: Number of reads before and after trimming for the DNA-seq data
 | Sample                        | Read count before trimming | Read count before trimming (paired) | Read count after trimming (unpaired) |
 |-------------------------------|----------------------------|-------------------------------------|--------------------------------------|
 | E745-1.L500_SZAXPI015146-56_1 | 1,666,667                    | 1,523,347                             | 137,329                               |
 | E745-1.L500_SZAXPI015146-56_2 | 1,666,667                    | 1,523,347                             | 1,427                                 |
 
 
-Table ...: Number of reads before and after trimming for the RNA-seq data
+Table 4: Number of reads before and after trimming for the RNA-seq data
 | Replicate         | Read count before trimming | Read count after trimming (paired) | Read count after trimming (unpaired) |
 |-------------------|----------------------------|------------------------------------|--------------------------------------|
 | ERR1797969_pass_1 | 13,070,563                   | 12,785,407                           | 175,892                               |
@@ -277,7 +275,7 @@ Answer: The lower number of reads can have a negative effect since there are les
 
 6. How is the quality of your data after trimming?
 
-Answer: As discussed in sections ... and ... of my notebook the quality for both the DNA-seq and RNA-seq data did not improve in a significant manner. Hence, I chose to use the un-trimmed reads in both cases for the downstream analysis steps. 
+Answer: As discussed in sections [DNA-seq data preprocessing](https://github.com/linusedman/genomeAnalysis/wiki/Notebook#dna-seq-data-preprocessing) and [RNA-seq data preprocessing](https://github.com/linusedman/genomeAnalysis/wiki/Notebook#rna-seq-data-preprocessing) of my notebook, the quality for both the DNA-seq and RNA-seq data did not improve in a significant manner. Hence, I chose to use the un-trimmed reads in both cases for the downstream analysis steps. 
 
 7. What quality threshold did you choose for the leading/trailing/slidingwindow
 parameters, and why?
@@ -308,7 +306,7 @@ Answer: The idea behind read correction is to identify errors in the reads and c
 10. How many features of each kind are detected in your contigs? Do you detect
 the same number of features as the authors? How do they differ?
 
-Answer: This is discussed in my notebook section ... with the feature counts in Tables ... and ... .
+Answer: This is discussed in my notebook section [Structural and functional annotation](https://github.com/linusedman/genomeAnalysis/wiki/Notebook#structural-and-functional-annotation), the feature counts from my analysis can be found in Table 3 and the feature count for the reference genome can be found in Table 4 (same notebook section).
 
 11. How many genes are annotated as ‘hypothetical protein’? Why is that so?
 How would you tackle that problem?
@@ -321,7 +319,7 @@ Answer: The number of CDSs labeled as hypothetical proteins are 1,368 out of 3,1
 chromosome? Do you expect this to differ between prokaryotic and eukaryotic
 projects?
 
-Answer: Factors that can cause mRNA reads to not map to genes in the chromosome (plasmids??? ...) could be because of misassembled genes, degradation or contamination as well as sequencing errors in the RNA-seq data. When dealing with eukaryotes there is also the issue of splicing which removed introns from the sequence which means that the mRNA is no longer a perfect match of the gene it self. Hence, the process of mapping mRNAs to their corresponding genes is far more difficult in eukaryotes than prokaryotes.
+Answer: Factors that can cause mRNA reads to not map to genes in the chromosome could be because of misassembled genes, degradation or contamination as well as sequencing errors in the RNA-seq data. When dealing with eukaryotes there is also the issue of splicing which removed introns from the sequence which means that the mRNA is no longer a perfect match of the gene it self. Hence, the process of mapping mRNAs to their corresponding genes is far more difficult in eukaryotes than prokaryotes.
 
 16. Why can there be reads that don’t align to genes? How does that relate to the
 type of sequencing data you are mapping?
