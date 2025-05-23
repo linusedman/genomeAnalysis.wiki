@@ -68,3 +68,16 @@
 
 # 19/5
 * Continued work on the notebook
+
+# 20/5
+* Continued work on the notebook
+* Began work on the project questions
+
+# 21/5
+* Continued work on the project questions
+
+# 22/5
+* Continued work on the project questions
+
+# 23/5
+* Finalized wiki
