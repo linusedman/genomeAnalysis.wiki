@@ -85,7 +85,7 @@ Day | Time | Process | Status | Data type | Software | Estimated time
 28/4 |  - | Post-mapping analyses | Completed | Alignment (BAM) | SAMtools | ?
 2/5 | 2 h | Differential expression - read counting | Completed | Illumina paired-end reads (FASTQ), Post-mapped alignment (BAM) | Htseq | ~ 2-7 h (1 core)
 9/5 | < 10 s | Differential expression - gene identification | Completed | Read counts(CSV) | DESeq2 | ?
-15/5-23/5 |   | Finalising Wiki | Incomplete | - | GitHub | 8 h
+15/5-23/5 | > 20 h | Finalising Wiki | Completed | - | GitHub | 8 h
 15/5-27/5 |   | Project presentation - making presentation | Incomplete | - | PowerPoint | 8 h
 28/5 |   | Project presentation - presentation | Incomplete | - | - | 10 + 5 min
 
