@@ -28,7 +28,7 @@ Table 1: BUSCO results for the PacBio assembly.
 | Category                         | Count | Percentage |
 |----------------------------------|-------|------------|
 | Complete BUSCOs                  | 398   | 99.0%      |
-| - Complete single-sopy           | 394   | 98.0%      |
+| - Complete single-copy           | 394   | 98.0%      |
 | - Complete duplicated            | 4     | 1.0%       |
 | Fragmented BUSCOs                | 3     | 0.7%       |
 | Missing BUSCOs                   | 1     | 0.3%       |
